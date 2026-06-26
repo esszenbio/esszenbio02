@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臻萃研 EssZenbio：技術創新與產品矩陣</title>
+    <!-- 使用 Tailwind CSS 進行現代化佈局 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 匯入 Font Awesome 以正確顯示圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* 基礎設定與平滑捲動 */
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-brand { font-family: 'Montserrat', 'Noto Sans TC', sans-serif; }
+        .text-emerald-dark { color: #064e3b; }
+        .bg-emerald-dark { background-color: #064e3b; }
+        
+        /* 視覺裝飾 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border: 1px solid #cbd5e1;
+        }
+        .step-line::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #cbd5e1;
+            z-index: 0;
+        }
+        .molecular-bg {
+            background-image: radial-gradient(#10b981 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+        /* 自訂選取顏色 */
+        ::selection { background: #10b981; color: white; }
+
+        /* 影片光澤動畫 */
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        /* SPA 過渡特效 */
+        .fade-out { opacity: 0; pointer-events: none; transition: opacity 0.6s ease-out; }
+        .fade-in { opacity: 1; transition: opacity 0.6s ease-in; }
+        .hidden-section { display: none; }
+        
+        /* 迎賓頁專用樣式 */
+        .welcome-bg { background-color: #064e3b; }
+        .welcome-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .lang-btn.active {
+            background-color: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+    </style>
+</head>
+<body class="text-slate-900 leading-relaxed">
+
+    <!-- ========================================== -->
+    <!-- 1. 迎賓登陸頁 (Welcome Landing Page)         -->
+    <!-- ========================================== -->
+    <div id="welcome-section" class="fixed inset-0 z-50 flex items-center justify-center welcome-bg text-white transition-opacity duration-700">
+        <div class="absolute inset-0" style="background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 30px 30px; opacity: 0.15;"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 py-12 relative z-10 flex flex-col items-center">
+            <!-- Logo / Brand -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-brand font-extrabold tracking-tight mb-2">EssZenbio</h1>
+                <p class="text-emerald-400 font-bold tracking-[0.3em] uppercase text-sm">臻 萃 研</p>
+            </div>
+
+            <!-- 迎賓介紹卡片 -->
+            <div class="welcome-glass rounded-3xl p-8 md:p-12 max-w-3xl w-full text-center shadow-2xl mb-10 transition-all duration-500" id="welcome-card">
+                <h2 id="w-title" class="text-2xl md:text-3xl font-bold mb-6 text-white leading-tight">科學創新與配方實務的完美交匯</h2>
+                <p id="w-desc" class="text-slate-200 text-base md:text-lg leading-relaxed font-light mb-8">
+                    我們將尖端科學研發與精準配方工藝完美結合。從分子級的精密萃取、維持極致活性的隔離包裝，到突破屏障的物理遞送系統，每一步都經過國家級嚴謹驗證，只為將最高效的純粹能量，真實傳遞至您的肌底。
+                </p>
+                <hr class="border-white/10 mb-8 w-1/2 mx-auto">
+                <p id="w-guide" class="text-emerald-300 text-sm font-bold tracking-widest uppercase mb-6">請選擇您熟悉的語言開啟探索</p>
+
+                <!-- 語言選擇按鈕 -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <button onclick="selectWelcomeLang('zh-TW', this)" class="lang-btn active px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">繁體中文</button>
+                    <button onclick="selectWelcomeLang('zh-CN', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">简体中文</button>
+                    <button onclick="selectWelcomeLang('en', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">English</button>
+                    <button onclick="selectWelcomeLang('ja', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">日本語</button>
+                    <button onclick="selectWelcomeLang('ko', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">한국어</button>
+                    <button onclick="selectWelcomeLang('vi', this)" class="lang-btn px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-bold text-sm">Tiếng Việt</button>
+                </div>
+            </div>
+
+            <!-- 進入按鈕 -->
+            <button onclick="enterMainHub()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-900 px-10 py-4 rounded-full font-bold text-lg shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all transform hover:scale-105 flex items-center gap-3">
+                <span id="w-enter">進入導讀</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. 技術導讀主頁面 (Main Content Hub)        -->
+    <!-- ========================================== -->
+    <div id="main-content" class="hidden-section opacity-0 transition-opacity duration-700">
+
+        <!-- 浮動導覽列 (Sticky Nav) -->
+        <nav class="fixed top-0 w-full z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+            <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+                <div class="font-brand font-bold text-emerald-800 text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-leaf text-emerald-500"></i> EssZenbio
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-bold text-slate-600">
+                    <a href="#research" class="hover:text-emerald-600 transition-colors" data-i18n="n_rs">科研實力</a>
+                    <a href="#technology" class="hover:text-emerald-600 transition-colors" data-i18n="n_tech">核心技術</a>
+                    <a href="#ritual" class="hover:text-emerald-600 transition-colors" data-i18n="n_ritual">掌心乳化</a>
+                    <a href="#products" class="hover:text-emerald-600 transition-colors" data-i18n="n_prod">產品矩陣</a>
+                </div>
+                
+                <!-- 語言選擇器 -->
+                <div class="relative">
+                    <select id="main-lang-selector" class="appearance-none bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-400 pl-4 pr-10 py-1.5 cursor-pointer text-sm font-bold transition-all hover:bg-emerald-100">
+                        <option value="zh-TW">繁體中文</option>
+                        <option value="zh-CN">简体中文</option>
+                        <option value="en">English</option>
+                        <option value="ja">日本語</option>
+                        <option value="ko">한국어</option>
+                        <option value="vi">Tiếng Việt</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-emerald-600">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="relative bg-emerald-dark text-white pt-32 pb-28 px-8 overflow-hidden mt-0">
+            <div class="absolute inset-0 molecular-bg"></div>
+            <div class="relative z-10 max-w-5xl mx-auto text-center md:text-left">
+                <h1 class="text-sm md:text-base font-bold tracking-[0.2em] uppercase text-emerald-400 mb-4 font-brand inline-block border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 rounded-full" data-i18n="t_nav">Scientific Innovation</h1>
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight tracking-tight" data-i18n="t_h1">
+                    臻萃研 EssZenbio<br>
+                    <span class="text-emerald-400">研發轉化與配方實務</span>
+                </h2>
+                <p class="text-lg md:text-xl text-slate-100 opacity-95 max-w-2xl font-light leading-relaxed mx-auto md:mx-0" data-i18n="t_hdesc">
+                    我們打破傳統保養品「工廠預混」框架，將技術創新延伸至分子轉化、活性隔離包裝與物理遞送，構建具備實質數據支撐的高效護膚生態。
+                </p>
+            </div>
+            <div class="absolute -bottom-16 -right-16 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute top-10 right-20 w-40 h-40 bg-emerald-300/10 rounded-full blur-2xl"></div>
+        </header>
+
+        <main class="max-w-5xl mx-auto px-6 -mt-10 relative z-20">
+            
+            <!-- 科研實力與國家級合作 -->
+            <section id="research" class="mb-24 scroll-mt-24">
+                <div class="bg-white rounded-[2rem] p-8 md:p-12 border border-slate-200 shadow-2xl relative overflow-hidden">
+                    <!-- 裝飾背景 -->
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-emerald-50 rounded-bl-full -z-10 opacity-70"></div>
+                    
+                    <div class="mb-10 border-b border-slate-100 pb-6 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-building-columns text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-emerald-600 font-bold text-xs tracking-widest uppercase mb-1 block" data-i18n="t_rs_sub">Research & Development</span>
+                            <h3 class="text-3xl md:text-4xl font-bold text-emerald-dark tracking-tight" data-i18n="t_rs_title">科研實力：國家級合作與製程創新</h3>
+                        </div>
+                    </div>
+
+                    <div class="space-y-10">
+                        <!-- 研發合作 -->
+                        <div class="bg-slate-50/80 rounded-2xl p-6 md:p-8 border border-slate-100 flex flex-col md:flex-row items-start md:items-center gap-6 shadow-sm">
+                            <div class="shrink-0 bg-white p-4 rounded-xl border border-slate-200 shadow-sm w-full md:w-auto flex justify-center">
+                                <img src="logo.png" alt="Logo" class="h-12 md:h-16 object-contain" onerror="this.style.display='none'">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-xl mb-2 flex items-center gap-2" data-i18n="t_rs_1t">萃取技術 / 配方研發</h4>
+                                <div class="text-emerald-700 font-bold text-lg mb-2" data-i18n="t_rs_1d_s">【經濟部嘉義產業創新研發中心】</div>
+                                <p class="text-slate-600 font-medium text-[15px] leading-relaxed" data-i18n="t_rs_1d_e">匯聚頂尖研發團隊，主導深度戰略合作，確保技術領先與數據嚴謹。</p>
+                            </div>
+                        </div>
+
+                        <!-- 嚴控與標準 -->
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-xl mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-microscope text-emerald-600"></i> <span data-i18n="t_rs_2t">全流程嚴控</span>
+                            </h4>
+                            <p class="text-emerald-900 mb-6 bg-emerald-50 px-5 py-3 rounded-xl border border-emerald-100 inline-block font-bold text-[15px] shadow-sm" data-i18n="t_rs_2d">
+                                從選料、檢驗、萃取到分析，我們建立了一套嚴謹的科學標準。
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                                    <span class="font-bold text-emerald-800 flex items-center gap-3 mb-3 pb-3 border-b border-slate-100 text-lg">
+                                        <span class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:bg-emerald-600 group-hover:text-white transition-colors"><i class="fa-solid fa-leaf"></i></span> 
+                                        <span data-i18n="t_rs_l1_t">純淨保證</span>
+                                    </span>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_rs_l1">生產過程保證無汙染、無化學殘留，只保留植物最純粹的活性與效能。</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                                    <span class="font-bold text-emerald-800 flex items-center gap-3 mb-3 pb-3 border-b border-slate-100 text-lg">
+                                        <span class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:bg-emerald-600 group-hover:text-white transition-colors"><i class="fa-solid fa-flask"></i></span> 
+                                        <span data-i18n="t_rs_l2_t">創新配方</span>
+                                    </span>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_rs_l2">基於科學可驗證數據，開發出涵蓋全方位產品線，實踐整體健康哲學。</p>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                                    <span class="font-bold text-emerald-800 flex items-center gap-3 mb-3 pb-3 border-b border-slate-100 text-lg">
+                                        <span class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:bg-emerald-600 group-hover:text-white transition-colors"><i class="fa-solid fa-network-wired"></i></span> 
+                                        <span data-i18n="t_rs_l3_t">智慧生態</span>
+                                    </span>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_rs_l3">AI 驅動的動態健康管理，針對皮膚及多項生理指標開發出專屬的 AI 檢測演算模型。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 企業與工廠資訊 + 認證標章 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                                <div>
+                                    <h5 class="font-bold text-slate-900 text-lg mb-2 flex items-center gap-2">
+                                        <i class="fa-solid fa-building text-slate-400"></i> <span data-i18n="t_rs_3t">出品商</span>
+                                    </h5>
+                                    <div class="text-emerald-800 font-bold text-lg mb-1" data-i18n="t_rs_3c">臻萃研股份有限公司</div>
+                                    <div class="text-sm font-medium text-slate-500 mb-3">(EssZen Biotechnics, Co., Ltd.)</div>
+                                    <p class="text-[14px] text-slate-700 leading-relaxed bg-white p-4 rounded-xl border border-slate-100 shadow-sm" data-i18n="t_rs_3d">
+                                        臻萃研不僅提供產品，更提供解決方案。我們自主組建了專業的 AI 研發團隊。
+                                    </p>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-900 text-lg mb-2 flex items-center gap-2">
+                                        <i class="fa-solid fa-industry text-slate-400"></i> <span data-i18n="t_rs_4t">生產工廠</span>
+                                    </h5>
+                                    <div class="text-emerald-800 font-bold text-lg mb-1" data-i18n="t_rs_4t_sub">國際標準認證廠房</div>
+                                    <div class="text-sm font-medium text-slate-500 mb-3">(ISO 22716 / GMP 國際認證)</div>
+                                    <p class="text-[14px] text-slate-700 leading-relaxed bg-white p-4 rounded-xl border border-slate-100 shadow-sm" data-i18n="t_rs_4d">
+                                        綠色標章工廠生產，確保製程符合嚴格之品質管理規範。
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- 認證標章 -->
+                            <div class="pt-6 border-t border-slate-200">
+                                <div class="text-center mb-4 text-xs font-bold text-slate-400 tracking-widest uppercase">Certifications</div>
+                                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+                                    <img src="ISO 22716.jpg" alt="ISO 22716" class="h-14 md:h-16 object-contain mix-blend-multiply hover:scale-105 transition-transform cursor-pointer" onerror="this.style.display='none'">
+                                    <img src="綠色工廠.jpg" alt="綠色工廠" class="h-14 md:h-16 object-contain mix-blend-multiply hover:scale-105 transition-transform cursor-pointer" onerror="this.style.display='none'">
+                                    <img src="綠色建築.jpg" alt="綠色建築" class="h-14 md:h-16 object-contain mix-blend-multiply hover:scale-105 transition-transform cursor-pointer" onerror="this.style.display='none'">
+                                    <img src="環保.jpg" alt="環保" class="h-14 md:h-16 object-contain mix-blend-multiply hover:scale-105 transition-transform cursor-pointer" onerror="this.style.display='none'">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 技術核心數據概覽 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-24">
+                <div class="glass-card p-6 rounded-3xl text-center shadow-lg border-b-4 border-b-emerald-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-sm text-slate-600 font-bold mb-2" data-i18n="t_s1t">物理吸收門檻</div>
+                    <div class="text-4xl font-brand font-extrabold text-emerald-dark">500</div>
+                    <div class="text-[11px] mt-1 uppercase tracking-widest text-emerald-700 font-bold bg-emerald-50 py-1 rounded-md" data-i18n="t_s1u">Dalton (Da)</div>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-center shadow-lg border-b-4 border-b-emerald-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-sm text-slate-600 font-bold mb-2" data-i18n="t_s2t">核心轉化活性</div>
+                    <div class="text-4xl font-brand font-extrabold text-emerald-dark">622</div>
+                    <div class="text-[11px] mt-1 uppercase tracking-widest text-emerald-700 font-bold bg-emerald-50 py-1 rounded-md" data-i18n="t_s2u">Da (人參水解物)</div>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-center shadow-lg border-b-4 border-b-emerald-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-sm text-slate-600 font-bold mb-2" data-i18n="t_s3t">親膚安全性指標</div>
+                    <div class="text-4xl font-brand font-extrabold text-emerald-dark">3.5</div>
+                    <div class="text-[11px] mt-1 uppercase tracking-widest text-emerald-700 font-bold bg-emerald-50 py-1 rounded-md" data-i18n="t_s3u">kD (臨界點)</div>
+                </div>
+                <div class="glass-card p-6 rounded-3xl text-center shadow-lg border-b-4 border-b-emerald-500 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-sm text-slate-600 font-bold mb-2" data-i18n="t_s4t">沙棘核心成分</div>
+                    <div class="text-4xl font-brand font-extrabold text-emerald-dark">Ω-7</div>
+                    <div class="text-[11px] mt-1 uppercase tracking-widest text-emerald-700 font-bold bg-emerald-50 py-1 rounded-md" data-i18n="t_s4u">屏障修護寶庫</div>
+                </div>
+            </div>
+
+            <!-- 技術支柱一：分子級精密轉化 -->
+            <section id="technology" class="mb-24 scroll-mt-24">
+                <div class="text-center mb-12">
+                    <span class="inline-block py-1 px-3 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs tracking-widest uppercase mb-3" data-i18n="t_p1s">Technology Pillar 01</span>
+                    <h3 class="text-3xl md:text-4xl font-bold text-emerald-dark tracking-tight" data-i18n="t_p1t">分子級精密轉化</h3>
+                    <div class="w-24 h-1 bg-emerald-500 mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 人參水解 -->
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-3xl p-8 md:p-10 border border-slate-200 shadow-lg hover:shadow-xl transition-all h-full flex flex-col">
+                            <h4 class="text-2xl font-bold mb-5 text-slate-900 flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0"><i class="fa-solid fa-leaf"></i></span>
+                                <span data-i18n="t_p1_1t">人參水解提取物技術</span>
+                            </h4>
+                            <p class="text-slate-700 text-[15px] leading-relaxed mb-6 font-medium" data-i18n="t_p1_1d">
+                                克服原始皂苷分子量大、難以吸收的局限。我們透過定向酵素水解技術，將大分子皂苷轉化為分子量僅 <strong>622 Da</strong> 的 Compound K(CK)。
+                            </p>
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-sm text-slate-600 font-bold tracking-wide" data-i18n="t_p1_1r">精準轉化率</span>
+                                    <span class="text-base text-emerald-700 font-bold bg-emerald-100 px-3 py-1 rounded-lg">1.28 mg/g (CK)</span>
+                                </div>
+                                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden shadow-inner">
+                                    <div class="bg-emerald-500 h-full w-[85%] rounded-full"></div>
+                                </div>
+                            </div>
+
+                            <!-- 科學實證區塊 -->
+                            <div class="mt-auto pt-6 border-t border-slate-100">
+                                <div class="flex items-center gap-2 mb-5">
+                                    <i class="fa-solid fa-flask text-emerald-500 text-lg"></i>
+                                    <h5 class="text-emerald-900 font-bold text-lg" data-i18n="t_ev1">科學實證：CK 皂苷四大功效</h5>
+                                </div>
+                                <ul class="space-y-4">
+                                    <li class="bg-slate-50/50 border-l-4 border-emerald-500 rounded-r-xl p-4 hover:bg-slate-50 transition-colors">
+                                        <span class="font-bold text-slate-900 block mb-2 text-[15px]" data-i18n="t_ev1_1t">1. 緊緻撫紋（膠原蛋白雙效管理）</span>
+                                        <div class="space-y-2 mt-2">
+                                            <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                                <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_pro">促進</span>
+                                                <span data-i18n="t_ev1_1d_a">活化纖維母細胞 ➔ 提升 <strong>第一型膠原蛋白</strong> 合成。</span>
+                                            </div>
+                                            <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                                <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_eff">功效</span>
+                                                <span data-i18n="t_ev1_1d_b">顯著減少皺紋深度，恢復肌膚回彈力。</span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="bg-slate-50/50 border-l-4 border-emerald-500 rounded-r-xl p-4 hover:bg-slate-50 transition-colors">
+                                        <span class="font-bold text-slate-900 block mb-2 text-[15px]" data-i18n="t_ev1_2t">2. 淨白淡斑</span>
+                                        <div class="space-y-2 mt-2">
+                                            <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                                <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_inh">抑制</span>
+                                                <span data-i18n="t_ev1_2d_a">降低 <strong>酪氨酸酶</strong> 活性 ➔ 減少黑色素合成。</span>
+                                            </div>
+                                            <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                                <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_eff">功效</span>
+                                                <span data-i18n="t_ev1_2d_b">預防斑點生成，淡化暗沉，達到淨白效果。</span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="bg-slate-50/50 border-l-4 border-emerald-500 rounded-r-xl p-4 hover:bg-slate-50 transition-colors">
+                                        <span class="font-bold text-slate-900 block mb-2 text-[15px]" data-i18n="t_ev1_3t">3. 內源性保濕</span>
+                                        <div class="space-y-2 mt-2">
+                                            <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                                <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_gen">自體</span>
+                                                <span data-i18n="t_ev1_3d_a">提升 <strong>玻尿酸合成酶 (HAS2)</strong> ➔ 促使肌膚製造玻尿酸。</span>
+                                            </div>
+                                            <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                                <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_eff">功效</span>
+                                                <span data-i18n="t_ev1_3d_b">突破表面補水限制，強化表皮防禦屏障。</span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="bg-slate-50/50 border-l-4 border-emerald-500 rounded-r-xl p-4 hover:bg-slate-50 transition-colors">
+                                        <span class="font-bold text-slate-900 block mb-2 text-[15px]" data-i18n="t_ev1_4t">4. 光防護與抗氧化</span>
+                                        <div class="space-y-2 mt-2">
+                                            <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                                <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_def">防護</span>
+                                                <span data-i18n="t_ev1_4d_a">中和紫外線引起的 <strong>活性氧自由基 (ROS)</strong>。</span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <p class="text-[12px] text-emerald-800 mt-5 font-bold bg-emerald-50 px-4 py-3 rounded-xl border border-emerald-100 text-center shadow-sm" data-i18n="t_ev1_n">
+                                    <i class="fa-solid fa-star text-amber-500 mr-1"></i> 註：1.28 mg/g 屬於具備優異臨床有效性之黃金濃度
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 蜂王漿水解 -->
+                    <div class="bg-white rounded-3xl p-8 md:p-10 border border-slate-200 shadow-lg hover:shadow-xl transition-all h-full flex flex-col">
+                        <h4 class="text-2xl font-bold mb-5 text-slate-900 flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 shrink-0"><i class="fa-solid fa-hexagon-nodes"></i></span>
+                            <span data-i18n="t_p1_2t">蜂王漿蛋白溫和化路徑</span>
+                        </h4>
+                        <p class="text-slate-700 text-[15px] leading-relaxed mb-6 font-medium" data-i18n="t_p1_2d">
+                            原始蜂王漿蛋白（MRJPs）分子量巨大，具備較高少數導致過敏的可能性。我們採用研究最適合的酵素，在低溫長時間精密水解下進行結構優化。
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="p-5 bg-emerald-50/80 rounded-2xl border border-emerald-100 text-center shadow-sm">
+                                <span class="block text-[11px] text-emerald-700 font-bold uppercase mb-2 tracking-widest" data-i18n="t_p1_2s1">親膚安全門檻</span>
+                                <span class="text-2xl font-bold text-emerald-900 font-brand">&lt; 3.5 kDa</span>
+                            </div>
+                            <div class="p-5 bg-amber-50/80 rounded-2xl border border-amber-100 text-center shadow-sm">
+                                <span class="block text-[11px] text-amber-800 font-bold uppercase mb-2 tracking-widest" data-i18n="t_p1_2s2">功能微胜肽</span>
+                                <span class="text-2xl font-bold text-amber-900 font-brand">200-600 Da</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 蜂王漿科學實證區塊 -->
+                        <div class="mt-auto pt-6 border-t border-slate-100">
+                            <div class="flex items-center gap-2 mb-5">
+                                <i class="fa-solid fa-microscope text-amber-500 text-lg"></i>
+                                <h5 class="text-amber-900 font-bold text-lg" data-i18n="t_ev2">科學實證：胜肽與王漿酸功效</h5>
+                            </div>
+                            <ul class="space-y-4">
+                                <li class="bg-slate-50/50 rounded-xl p-5 border border-slate-100 hover:bg-white hover:shadow-sm transition-all">
+                                    <span class="font-bold text-slate-900 block mb-3 text-[15px] border-b border-slate-200 pb-2" data-i18n="t_ev2_1t">1. 高滲透微分子化與精準去敏</span>
+                                    <div class="space-y-2.5">
+                                        <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                            <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_mild">極致溫和</span>
+                                            <span data-i18n="t_ev2_1d_a">酵素精準切斷致敏醣基。使保養品極度溫和，敏感肌亦可安全使用。</span>
+                                        </div>
+                                        <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                            <span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_deep">深入肌底</span>
+                                            <span data-i18n="t_ev2_1d_b">巨量蛋白剪裁為 <strong class="text-blue-700">&lt; 3000 Da</strong> 水解胜肽，穿透脂質屏障。</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="bg-slate-50/50 rounded-xl p-5 border border-slate-100 hover:bg-white hover:shadow-sm transition-all">
+                                    <span class="font-bold text-slate-900 block mb-2 text-[15px] border-b border-slate-200 pb-2" data-i18n="t_ev2_2t">2. 王漿酸 (10-HDA) 核心功效</span>
+                                    <p class="text-[13px] text-slate-500 mb-3 font-medium bg-white px-3 py-1.5 rounded border border-slate-100 inline-block" data-i18n="t_ev2_2d_sub">高脂溶性特質，極易被皮膚吸收：</p>
+                                    <div class="space-y-2.5">
+                                        <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                            <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_col">刺激膠原</span>
+                                            <span data-i18n="t_ev2_2d_a">促進分泌 TGF-β1，刺激第一型膠原蛋白合成，抑制破壞酵素。</span>
+                                        </div>
+                                        <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                            <span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_hyd">強化保濕</span>
+                                            <span data-i18n="t_ev2_2d_b">上調表皮細胞絲聚蛋白表現，顯著提升自體鎖水力。</span>
+                                        </div>
+                                        <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                            <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_anti">抑菌抗炎</span>
+                                            <span data-i18n="t_ev2_2d_c">天然抗菌舒緩紅腫與發炎痘痘肌。</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="bg-slate-50/50 rounded-xl p-5 border border-slate-100 hover:bg-white hover:shadow-sm transition-all">
+                                    <span class="font-bold text-slate-900 block mb-3 text-[15px] border-b border-slate-200 pb-2" data-i18n="t_ev2_3t">3. 短鏈胜肽群（細胞信使與營養）</span>
+                                    <div class="space-y-2.5">
+                                        <div class="flex items-start text-[14px] text-slate-600 leading-relaxed">
+                                            <span class="inline-block px-2 py-0.5 bg-purple-100 text-purple-800 rounded font-bold mr-2 shrink-0 text-xs" data-i18n="t_lbl_rep">修復淡化</span>
+                                            <span data-i18n="t_ev2_3d_a">中和自由基，活化細胞增殖加速修復，並抑制酪氨酸酶活性以淡化暗沉。</span>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 沙棘果技術與效益詳解 -->
+                <div class="mt-10 bg-white rounded-3xl p-8 md:p-14 border border-slate-200 shadow-lg">
+                    <div class="flex flex-col md:flex-row gap-12 items-start">
+                        <div class="md:w-1/3 text-center md:sticky top-24">
+                            <div class="rounded-[2rem] overflow-hidden bg-gradient-to-b from-orange-50 to-orange-100 p-8 border border-orange-200 shadow-inner">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-orange-500 text-3xl mx-auto shadow-sm mb-4"><i class="fa-solid fa-seedling"></i></div>
+                                <h4 class="text-orange-900 font-bold text-3xl tracking-tight leading-tight" data-i18n="t_p1_3s">沙棘全果<br>萃取實務</h4>
+                                <div class="h-1 w-12 bg-orange-300 mx-auto mt-4 mb-3 rounded-full"></div>
+                                <p class="text-[12px] text-orange-800 font-bold uppercase tracking-widest bg-white/50 py-1.5 rounded-lg">Omega-7 Treasure</p>
+                            </div>
+                        </div>
+                        <div class="md:w-2/3">
+                            <h4 class="text-3xl font-bold mb-6 text-emerald-dark tracking-tight" data-i18n="t_p1_3t">大自然的維他命寶庫：精華實證</h4>
+                            <p class="text-slate-700 text-lg leading-relaxed mb-8 font-medium" data-i18n="t_p1_3d">
+                                沙棘果全果經過精準萃取與條件優化後，能有效提取出高純度、高活性的精華。分析顯示，沙棘果精華中富含 <strong class="text-orange-600 bg-orange-50 px-2 py-0.5 rounded">維生素C、類黃酮以及 Omega-7</strong> 等關鍵營養成分。
+                            </p>
+                            
+                            <!-- 數據區塊：使用網格與視覺圖標 -->
+                            <div class="mb-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex gap-4 items-start hover:-translate-y-1 transition-transform">
+                                    <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0 border border-orange-100"><i class="fa-solid fa-droplet text-xl"></i></div>
+                                    <div>
+                                        <span class="font-bold text-slate-900 block text-lg mb-1" data-i18n="t_p1_3_1t">Omega-7 (Ω-7)</span>
+                                        <span class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_p1_3_1d">模擬皮脂膜核心組分，修護乾裂紋理，賦予自然光輝。</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex gap-4 items-start hover:-translate-y-1 transition-transform">
+                                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100"><i class="fa-solid fa-leaf text-xl"></i></div>
+                                    <div>
+                                        <span class="font-bold text-slate-900 block text-lg mb-1" data-i18n="t_p1_3_2t">天然類黃酮 (1.3%)</span>
+                                        <span class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_p1_3_2d">約 302 Da 微分子，優異親膚穿透力，提供高效壓力防禦力。</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex gap-4 items-start hover:-translate-y-1 transition-transform">
+                                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0 border border-amber-100"><i class="fa-solid fa-sun text-xl"></i></div>
+                                    <div>
+                                        <span class="font-bold text-slate-900 block text-lg mb-1" data-i18n="t_p1_3_3t">微分子維 C (176 Da)</span>
+                                        <span class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_p1_3_3d">極小分子天然具備卓越滲透力，協助肌膚維持健康透明感。</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex gap-4 items-start hover:-translate-y-1 transition-transform">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center shrink-0 border border-blue-100"><i class="fa-solid fa-layer-group text-xl"></i></div>
+                                    <div>
+                                        <span class="font-bold text-slate-900 block text-lg mb-1" data-i18n="t_p1_3_4t">植物固醇穩定雙層膜</span>
+                                        <span class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_p1_3_4d">有效減少經皮水分流失 (TEWL)，鎖住肌膚水分與油脂。</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h5 class="text-slate-900 text-xl font-bold mb-6 flex items-center gap-2 border-b border-slate-100 pb-3" data-i18n="t_sj_eff">
+                                <i class="fa-solid fa-check-circle text-emerald-500"></i> 配方實體功效
+                            </h5>
+
+                            <!-- 沙棘實體功效卡片式列舉 -->
+                            <div class="space-y-5">
+                                <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl hover:bg-white hover:shadow-md transition-all">
+                                    <div class="flex items-center gap-4 mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-lg">1</div>
+                                        <span class="font-bold text-slate-900 text-lg" data-i18n="t_sj_e1_t">強效抗氧化與抵禦環境傷害</span>
+                                    </div>
+                                    <p class="text-[15px] text-slate-600 leading-relaxed pl-14" data-i18n="t_sj_e1_d">
+                                        高含量的<strong class="text-emerald-700">類黃酮與維生素C</strong>能發揮強大的協同抗氧化作用，中和引起肌膚老化的自由基，減少紫外線或環境壓力對皮膚造成的氧化損傷，進而改善暗沉、提亮整體膚色。
+                                    </p>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl hover:bg-white hover:shadow-md transition-all">
+                                    <div class="flex items-center gap-4 mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 font-bold text-lg">2</div>
+                                        <span class="font-bold text-slate-900 text-lg" data-i18n="t_sj_e2_t">深度修護與皮脂膜屏障重建</span>
+                                    </div>
+                                    <p class="text-[15px] text-slate-600 leading-relaxed pl-14" data-i18n="t_sj_e2_d">
+                                        <strong class="text-orange-600">Omega-7 (棕櫚油酸)</strong> 結構與人體皮脂極為相似，能直接提供表皮所需的脂質，加速修護受損的肌膚屏障，特別適合用於舒緩乾燥、敏弱或受損狀態。
+                                    </p>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl hover:bg-white hover:shadow-md transition-all">
+                                    <div class="flex items-center gap-4 mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 font-bold text-lg">3</div>
+                                        <span class="font-bold text-slate-900 text-lg" data-i18n="t_sj_e3_t">促進膠原協同作用與抗老撫紋</span>
+                                    </div>
+                                    <p class="text-[15px] text-slate-600 leading-relaxed pl-14" data-i18n="t_sj_e3_d">
+                                        萃取物中的<strong class="text-amber-600">維生素C</strong>是促進肌膚膠原蛋白生成的關鍵輔酶。結合類黃酮的保護機制，能減緩膠原蛋白的流失，提升彈性與緊緻度，發揮抗老與撫平細紋的科學體感。
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 技術支柱二：活性隔離包裝 -->
+            <section class="mb-24">
+                <div class="text-center mb-12">
+                    <span class="inline-block py-1 px-3 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs tracking-widest uppercase mb-3" data-i18n="t_p2s">Technology Pillar 02</span>
+                    <h3 class="text-3xl md:text-4xl font-bold text-emerald-dark tracking-tight" data-i18n="t_p2t">活性隔離包裝技術</h3>
+                    <div class="w-24 h-1 bg-emerald-500 mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <div class="bg-white rounded-[2.5rem] overflow-hidden border border-slate-200 shadow-xl flex flex-col md:flex-row">
+                    <div class="md:w-3/5 p-10 md:p-14">
+                        <div class="mb-10">
+                            <h4 class="text-3xl font-bold mb-4 text-slate-900 tracking-tight" data-i18n="t_p2_1t">解除成分「化學監禁」</h4>
+                            <p class="text-slate-600 text-[17px] leading-relaxed font-medium" data-i18n="t_p2_1d">
+                                傳統預混產品為了維持穩定，必須添加<strong class="text-slate-900 bg-slate-100 px-2 py-0.5 rounded">高濃度界面劑與穩定劑</strong>。這不僅稀釋了活性濃度，更讓分子在接觸肌膚前已因長期化學交互作用而產生降解與失活。
+                            </p>
+                        </div>
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                                <div class="w-14 h-14 bg-white text-emerald-600 rounded-2xl flex items-center justify-center shrink-0 shadow-sm border border-slate-200">
+                                    <i class="fa-solid fa-flask-vial text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-900 text-xl block mb-2" data-i18n="t_p2_2t">基底與精華分離策略</span>
+                                    <p class="text-[15px] text-slate-600 leading-relaxed font-medium" data-i18n="t_p2_2d">[源]、[潤] 與活性成分完全隔離，確保核心活性在使用的瞬間維持最高新鮮動能。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                                <div class="w-14 h-14 bg-white text-emerald-600 rounded-2xl flex items-center justify-center shrink-0 shadow-sm border border-slate-200">
+                                    <i class="fa-solid fa-shield-virus text-2xl"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-slate-900 text-xl block mb-2" data-i18n="t_p2_3t">抗 UV 不透光物理守護</span>
+                                    <p class="text-[15px] text-slate-600 leading-relaxed font-medium" data-i18n="t_p2_3d">活性瓶體特別添加抗 UV 成分，物理屏蔽紫外線與可見光導致的光解反應，鎖住每一滴實質研發數據產生的效能。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-2/5 bg-slate-100 flex items-center justify-center p-10 relative border-l border-slate-200">
+                        <div class="text-center w-full">
+                            <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center text-slate-400 text-4xl mx-auto shadow-inner mb-6"><i class="fa-solid fa-box-open"></i></div>
+                            <span class="text-sm text-slate-500 font-bold tracking-widest uppercase block mb-3" data-i18n="t_p2_ps">Packaging Science</span>
+                            <p class="text-lg text-emerald-800 bg-emerald-50 py-3 px-4 rounded-xl border border-emerald-100 font-bold shadow-sm" data-i18n="t_p2_psd">物理屏障技術：確保活性指標穩定至使用前30秒</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 技術支柱三：瞬時物理乳化 -->
+            <section class="mb-24">
+                <div class="text-center mb-12">
+                    <span class="inline-block py-1 px-3 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs tracking-widest uppercase mb-3" data-i18n="t_p3s">Technology Pillar 03</span>
+                    <h3 class="text-3xl md:text-4xl font-bold text-emerald-dark tracking-tight" data-i18n="t_p3t">掌心瞬時物理乳化</h3>
+                    <div class="w-24 h-1 bg-emerald-500 mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-[2.5rem] p-10 md:p-14 border border-emerald-200 shadow-inner">
+                    <div class="flex flex-col md:flex-row gap-12 lg:gap-20">
+                        <div class="md:w-1/2">
+                            <h4 class="text-3xl font-bold mb-10 text-emerald-950 leading-tight tracking-tight" data-i18n="t_p3_m">
+                                從實務到學理的<br>革命性滲透對比
+                            </h4>
+                            
+                            <div class="space-y-12 relative step-line">
+                                <div class="relative pl-16">
+                                    <div class="absolute left-0 w-12 h-12 bg-white border-[3px] border-slate-300 rounded-full flex items-center justify-center text-slate-500 font-bold text-xl z-10 shadow-sm">1</div>
+                                    <h5 class="font-bold text-slate-900 text-xl mb-3" data-i18n="t_p3_1t">傳統滲透率之限制</h5>
+                                    <p class="text-[15px] text-slate-700 leading-relaxed font-medium bg-white/60 p-4 rounded-xl border border-white" data-i18n="t_p3_1d">
+                                        傳統產品為維持油水穩定，必須依賴大量界面劑形成穩定的「膠束團簇」。這些化學團簇體積巨大，會將活性成分「囚禁」其中，導致成分難以突破 500 Da 屏障，滲透效率低下。
+                                    </p>
+                                </div>
+                                <div class="relative pl-16">
+                                    <div class="absolute left-0 w-12 h-12 bg-white border-[3px] border-emerald-500 rounded-full flex items-center justify-center text-emerald-600 font-bold text-xl z-10 shadow-md">2</div>
+                                    <h5 class="font-bold text-emerald-900 text-xl mb-3" data-i18n="t_p3_2t">EssZenbio 物理動能飛躍</h5>
+                                    <p class="text-[15px] text-emerald-800 leading-relaxed font-bold bg-white p-4 rounded-xl border border-emerald-100 shadow-sm" data-i18n="t_p3_2d">
+                                        利用掌溫 (34-36°C) 與揉搓產生的物理能實現瞬時乳化。此動態載體極其活躍且表面張力極低，能釋放並引導 500 Da 以下微分子成分迅速穿過角質層間隙，直送肌底。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 flex items-center justify-center">
+                            <div class="w-full space-y-6">
+                                <!-- 滲透率對比視覺化 -->
+                                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-slate-100">
+                                    <div class="mb-8">
+                                        <div class="flex justify-between items-end mb-3">
+                                            <span class="text-base font-bold text-slate-600 flex items-center gap-2"><i class="fa-solid fa-xmark text-slate-400"></i> <span data-i18n="t_p3_s1">傳統預混 (化學穩定)</span></span>
+                                            <span class="text-sm font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded" data-i18n="t_p3_s2">滲透有限</span>
+                                        </div>
+                                        <div class="h-4 w-full bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="bg-slate-300 h-full w-[25%] shadow-inner"></div>
+                                        </div>
+                                    </div>
+                                    <div class="pt-6 border-t border-slate-100">
+                                        <div class="flex justify-between items-end mb-3">
+                                            <span class="text-lg font-bold text-emerald-800 flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-500"></i> <span data-i18n="t_p3_s3">瞬時物理乳化</span></span>
+                                            <span class="text-sm font-bold text-emerald-800 bg-emerald-100 px-2 py-1 rounded" data-i18n="t_p3_s4">極效滲透</span>
+                                        </div>
+                                        <div class="h-5 w-full bg-slate-100 rounded-full overflow-hidden p-0.5">
+                                            <div class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-full w-[95%] rounded-full shadow-[0_0_10px_rgba(16,185,129,0.4)] relative overflow-hidden">
+                                                <!-- 動態光澤效果 -->
+                                                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-[12px] text-slate-500 mt-6 font-medium text-center bg-slate-50 py-2 rounded-lg" data-i18n="t_p3_note">
+                                        * 數據說明：物理能量激活微分子動力，打破界面劑團簇障礙。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 掌心乳化示範影片區塊 -->
+            <section id="ritual" class="mb-24 scroll-mt-24">
+                <div class="text-center mb-12">
+                    <span class="inline-block py-1 px-3 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs tracking-widest uppercase mb-3" data-i18n="t_vs">Application Ritual</span>
+                    <h3 class="text-3xl md:text-4xl font-bold text-emerald-dark tracking-tight" data-i18n="t_vt">實踐：掌心乳化儀式示範</h3>
+                    <div class="w-24 h-1 bg-emerald-500 mx-auto mt-6 rounded-full"></div>
+                </div>
+                
+                <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 border border-slate-800 shadow-2xl relative overflow-hidden">
+                    <div class="absolute inset-0 molecular-bg opacity-10"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="md:w-2/5 space-y-6 text-white">
+                            <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center border border-emerald-500/30 mb-6">
+                                <i class="fa-solid fa-play text-2xl ml-1"></i>
+                            </div>
+                            <h4 class="text-3xl font-bold leading-tight tracking-tight" data-i18n="t_v_m">感受物理能量的<br>瞬間轉化</h4>
+                            <p class="text-slate-300 text-[15px] leading-relaxed font-light" data-i18n="t_v_d">
+                                透過這段短片，您可以清楚看到如何利用掌溫與摩擦力，將水相與油相精華瞬間乳化，釋放微分子成分，為肌膚帶來極致的滲透體驗。
+                            </p>
+                        </div>
+                        <div class="md:w-3/5 w-full relative">
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-black group aspect-video">
+                                <!-- 影片本體 -->
+                                <video 
+                                    id="ritual-video"
+                                    src="按摩.mp4" 
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    class="w-full h-full object-cover cursor-pointer opacity-90 group-hover:opacity-100 transition-opacity"
+                                    poster="源.jpg" 
+                                    onclick="toggleMute()"
+                                >
+                                    您的瀏覽器不支援影片播放。
+                                </video>
+                                
+                                <!-- 客製化聲音控制按鈕 -->
+                                <button id="mute-btn" onclick="toggleMute()" class="absolute bottom-6 right-6 bg-black/60 hover:bg-emerald-500 text-white p-3 rounded-full backdrop-blur-md transition-all duration-300 flex items-center justify-center w-14 h-14 shadow-lg border border-white/10 group-hover:scale-110">
+                                    <i class="fa-solid fa-volume-xmark text-xl" id="mute-icon"></i>
+                                </button>
+                            </div>
+                            <p class="text-[12px] text-slate-400 mt-4 text-right" data-i18n="t_v_note">
+                                * 點擊影片或右下角按鈕即可開啟音效
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 總結與效益 -->
+            <section class="mb-32 text-center">
+                <h3 class="text-3xl md:text-4xl font-bold mb-16 text-slate-900 tracking-tight" data-i18n="t_sum_t">安全性與實質活性的雙重飛躍</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                    <div class="p-8 md:p-10 bg-white rounded-3xl border border-slate-200 shadow-lg hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-8 border border-emerald-100 shadow-inner">
+                            <i class="fa-solid fa-shield-halved text-emerald-600 text-3xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-4 text-2xl text-slate-900" data-i18n="t_sum_1t">極致安全性</h5>
+                        <p class="text-[15px] text-slate-600 leading-relaxed font-medium" data-i18n="t_sum_1d">
+                            3.5 kDa 安全臨界點篩選與物理乳化技術，將化學少數導致過敏的可能性降至最低，守護脆弱屏障。
+                        </p>
+                    </div>
+                    <div class="p-8 md:p-10 bg-white rounded-3xl border border-slate-200 shadow-lg hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-8 border border-emerald-100 shadow-inner">
+                            <i class="fa-solid fa-microscope text-emerald-600 text-3xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-4 text-2xl text-slate-900" data-i18n="t_sum_2t">實質高效能</h5>
+                        <p class="text-[15px] text-slate-600 leading-relaxed font-medium" data-i18n="t_sum_2d">
+                            隔離鎖住巔峰能量，物理載體加速深層滲透，讓優質活性精華直接發揮應有的科學價值。
+                        </p>
+                    </div>
+                    <div class="p-8 md:p-10 bg-white rounded-3xl border border-slate-200 shadow-lg hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-8 border border-emerald-100 shadow-inner">
+                            <i class="fa-solid fa-dna text-emerald-600 text-3xl"></i>
+                        </div>
+                        <h5 class="font-bold mb-4 text-2xl text-slate-900" data-i18n="t_sum_3t">生理適配性</h5>
+                        <p class="text-[15px] text-slate-600 leading-relaxed font-medium" data-i18n="t_sum_3d">
+                            依據環境參數調整油水配比，根據 AI 智能檢測膚況，形成動態配方提供即時護膚實務。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 從學理到配方實務：EssZenbio 產品矩陣 -->
+            <section id="products" class="mb-24 scroll-mt-24">
+                <div class="text-center mb-12">
+                    <span class="inline-block py-1 px-3 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs tracking-widest uppercase mb-3" data-i18n="t_pm_s">Product Matrix</span>
+                    <h3 class="text-3xl md:text-4xl font-bold text-emerald-dark tracking-tight" data-i18n="t_pm_t">從學理到配方實務：動態產品矩陣</h3>
+                    <div class="w-24 h-1 bg-emerald-500 mx-auto mt-6 rounded-full"></div>
+                </div>
+                
+                <p class="text-slate-700 text-lg leading-relaxed mb-12 text-center max-w-3xl mx-auto font-medium" data-i18n="t_pm_d">
+                    保養不應是繁瑣的疊加，而是根據環境與膚況的「<strong class="text-emerald-700">精準調配</strong>」。我們利用不可逆的物理屏障原理，將核心基底與功效精華分離。透過掌心的「即時油水乳化美學」，讓成分精準傳遞。
+                </p>
+
+                <!-- 核心基底雙引領 -->
+                <div class="mb-16">
+                    <h4 class="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-3 border-b border-slate-200 pb-4">
+                        <span class="bg-slate-100 text-slate-500 px-3 py-1 rounded text-sm font-bold tracking-widest">Phase 1</span>
+                        <span data-i18n="t_pm_ph1">核心基底雙引領 (即時乳化載體)</span>
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- [源] AQUA -->
+                        <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl transition-shadow relative overflow-hidden group">
+                            <div class="absolute top-0 left-0 w-2 h-full bg-blue-400"></div>
+                            <div class="relative w-full h-72 md:h-96 mb-6 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-4">
+                                <img src="源.jpg" alt="[源] AQUA" class="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center shrink-0 border border-blue-100 text-xl">
+                                    <i class="fa-solid fa-droplet"></i>
+                                </div>
+                                <h5 class="text-2xl font-bold text-slate-900">[源] AQUA <span class="font-light text-slate-500 text-lg" data-i18n="t_pm_b1t_s">仿生啟動技術</span></h5>
+                            </div>
+                            <ul class="text-[15px] text-slate-600 space-y-3 font-medium">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1"></i> <div><strong class="text-slate-900" data-i18n="t_pm_b1_1t">仿生皮膚邏輯：</strong><span data-i18n="t_pm_b1_1d">利用微分子玻尿酸模擬天然保濕因子 (NMF)，降低防禦性張力。</span></div></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1"></i> <div><strong class="text-slate-900">AQUALANCE™ <span data-i18n="t_pm_b1_2t">滲透壓調節：</span></strong><span data-i18n="t_pm_b1_2d">平衡離子濃度，促使乾燥細胞主動吸水。</span></div></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1"></i> <div><strong class="text-slate-900" data-i18n="t_pm_b1_3t">啟動任務：</strong><span data-i18n="t_pm_b1_3d">接觸第60秒即軟化僵硬角質，開啟精準快遞窗口。</span></div></li>
+                            </ul>
+                        </div>
+                        <!-- [潤] OLEA -->
+                        <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl transition-shadow relative overflow-hidden group">
+                            <div class="absolute top-0 left-0 w-2 h-full bg-emerald-500"></div>
+                            <div class="relative w-full h-72 md:h-96 mb-6 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-4">
+                                <img src="潤.jpg" alt="[潤] OLEA" class="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-emerald-50 text-emerald-500 rounded-xl flex items-center justify-center shrink-0 border border-emerald-100 text-xl">
+                                    <i class="fa-solid fa-leaf"></i>
+                                </div>
+                                <h5 class="text-2xl font-bold text-slate-900">[潤] OLEA <span class="font-light text-slate-500 text-lg" data-i18n="t_pm_b2t_s">仿生重塑技術</span></h5>
+                            </div>
+                            <ul class="text-[15px] text-slate-600 space-y-3 font-medium">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> <div><strong class="text-slate-900" data-i18n="t_pm_b2_1t">脂質仿生邏輯：</strong><span data-i18n="t_pm_b2_1d">以極接近人類皮脂的原生橄欖油為載體，結合神經醯胺。</span></div></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> <div><strong class="text-slate-900" data-i18n="t_pm_b2_2t">物理性防護牆：</strong><span data-i18n="t_pm_b2_2d">與[源]結合乳化，鑽入角質受損處填補空隙。</span></div></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> <div><strong class="text-slate-900" data-i18n="t_pm_b2_3t">屏障鎖定：</strong><span data-i18n="t_pm_b2_3d">建立穩定環境，防止後續加入的功效精華流失或因溫差降解。</span></div></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 功效精華調配 -->
+                <div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-3 border-b border-slate-200 pb-4">
+                        <span class="bg-slate-100 text-slate-500 px-3 py-1 rounded text-sm font-bold tracking-widest">Phase 2</span>
+                        <span data-i18n="t_pm_ph2">四項活性精華特調 (精準滴入)</span>
+                    </h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        
+                        <!-- 1. [丰] PLENA 蜜潤精華露 -->
+                        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg hover:shadow-xl transition-all flex flex-col group">
+                            <div class="relative w-full h-72 md:h-96 mb-6 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-4">
+                                <img src="丰.jpg" alt="[丰] PLENA 蜜潤精華露" class="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="flex justify-between items-start mb-5">
+                                <div>
+                                    <h5 class="font-bold text-2xl text-slate-900" data-i18n="t_pm_p1t">[丰] PLENA 蜜潤精華露</h5>
+                                    <p class="text-sm text-slate-400 mt-1 font-bold tracking-widest">[源] + [潤] + [丰]</p>
+                                </div>
+                                <span class="bg-amber-100 text-amber-800 text-sm font-bold px-3 py-1.5 rounded-lg shrink-0 ml-2 shadow-sm" data-i18n="t_pm_p1a">修護 / 提亮</span>
+                            </div>
+                            <div class="mb-6 flex flex-wrap gap-2">
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p1_k1">蜂王漿水解胜肽</span>
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p1_k2">王漿酸 (10-HDA)</span>
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p1_k3">沙棘果萃取</span>
+                            </div>
+                            <div class="space-y-4 mt-auto">
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <strong class="text-slate-900 block mb-2 flex items-center gap-2"><i class="fa-solid fa-gears text-slate-400"></i> <span data-i18n="t_lbl_mech">機制 Mechanism</span></strong>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_pm_p1_d1">[丰] PLENA 穿透脂質屏障，刺激膠原蛋白合成。結合沙棘果萃取發揮強大抗氧化作用，加速修護受損屏障。</p>
+                                </div>
+                                <div class="bg-blue-50/50 p-4 rounded-2xl border border-blue-50">
+                                    <strong class="text-slate-900 block mb-2 flex items-center gap-2"><i class="fa-solid fa-hand-holding-droplet text-blue-400"></i> <span data-i18n="t_lbl_exp">體感 Experience</span></strong>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_pm_p1_d2">溫和親膚，深層沁涼修護，安撫乾燥躁動，舒緩敏感或發炎紅腫不適。</p>
+                                </div>
+                                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 shadow-sm relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 w-16 h-16 bg-emerald-100 rounded-bl-full -z-10"></div>
+                                    <strong class="text-emerald-900 block mb-2 flex items-center gap-2 relative z-10"><i class="fa-solid fa-sparkles text-emerald-500"></i> <span data-i18n="t_lbl_res">功效 Effects</span></strong>
+                                    <p class="text-[14px] text-emerald-800 leading-relaxed font-bold relative z-10" data-i18n="t_pm_p1_d3">改善暗沉、提亮整體膚色，提升肌膚彈性與緊緻度，達成抗老與撫平細紋。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. [澤] ROSIDA 水漾精華露 -->
+                        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg hover:shadow-xl transition-all flex flex-col group">
+                            <div class="relative w-full h-72 md:h-96 mb-6 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-4">
+                                <img src="澤.jpg" alt="[澤] ROSIDA 水漾精華露" class="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="flex justify-between items-start mb-5">
+                                <div>
+                                    <h5 class="font-bold text-2xl text-slate-900" data-i18n="t_pm_p2t">[澤] ROSIDA 水漾精華露</h5>
+                                    <p class="text-sm text-slate-400 mt-1 font-bold tracking-widest">[源] + [潤] + [澤]</p>
+                                </div>
+                                <span class="bg-blue-100 text-blue-800 text-sm font-bold px-3 py-1.5 rounded-lg shrink-0 ml-2 shadow-sm" data-i18n="t_pm_p2a">淨白 / 澄淨</span>
+                            </div>
+                            <div class="mb-6 flex flex-wrap gap-2">
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p2_k1">傳明酸</span>
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p2_k2">水解蜂王漿微分子胜肽</span>
+                            </div>
+                            <div class="space-y-4 mt-auto">
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <strong class="text-slate-900 block mb-2 flex items-center gap-2"><i class="fa-solid fa-gears text-slate-400"></i> <span data-i18n="t_lbl_mech">機制 Mechanism</span></strong>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_pm_p2_d1">[澤] ROSIDA 傳明酸阻擋黑色素合成。配合胜肽提供肌膚重建氨基酸基礎，達到水油平衡與同步修護。</p>
+                                </div>
+                                <div class="bg-blue-50/50 p-4 rounded-2xl border border-blue-50">
+                                    <strong class="text-slate-900 block mb-2 flex items-center gap-2"><i class="fa-solid fa-hand-holding-droplet text-blue-400"></i> <span data-i18n="t_lbl_exp">體感 Experience</span></strong>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_pm_p2_d2">質地清爽、吸收快速且無負擔，進行高效淨白保養，維持穩定舒適水潤感。</p>
+                                </div>
+                                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 shadow-sm relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 w-16 h-16 bg-emerald-100 rounded-bl-full -z-10"></div>
+                                    <strong class="text-emerald-900 block mb-2 flex items-center gap-2 relative z-10"><i class="fa-solid fa-sparkles text-emerald-500"></i> <span data-i18n="t_lbl_res">功效 Effects</span></strong>
+                                    <p class="text-[14px] text-emerald-800 leading-relaxed font-bold relative z-10" data-i18n="t_pm_p2_d3">精準防禦暗沈點，賦予肌膚「水漾」的澄淨透明度，呈現純淨發光感。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. [炁] Qi 臻萃精華露 -->
+                        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg hover:shadow-xl transition-all flex flex-col group">
+                            <div class="relative w-full h-72 md:h-96 mb-6 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-4">
+                                <img src="炁.jpg" alt="[炁] Qi 臻萃精華露" class="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="flex justify-between items-start mb-5">
+                                <div>
+                                    <h5 class="font-bold text-2xl text-slate-900" data-i18n="t_pm_p3t">[炁] Qi 臻萃精華露</h5>
+                                    <p class="text-sm text-slate-400 mt-1 font-bold tracking-widest">[源] + [潤] + [炁]</p>
+                                </div>
+                                <span class="bg-purple-100 text-purple-800 text-sm font-bold px-3 py-1.5 rounded-lg shrink-0 ml-2 shadow-sm" data-i18n="t_pm_p3a">緊緻 / 撫紋</span>
+                            </div>
+                            <div class="mb-6 flex flex-wrap gap-2">
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p3_k1">水解人參皂苷 CK</span>
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p3_k2">專利 Matrixyl 五胜肽</span>
+                            </div>
+                            <div class="space-y-4 mt-auto">
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <strong class="text-slate-900 block mb-2 flex items-center gap-2"><i class="fa-solid fa-gears text-slate-400"></i> <span data-i18n="t_lbl_mech">機制 Mechanism</span></strong>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_pm_p3_d1">促使自體生成玻尿酸，並降低酪氨酸酶活性。五胜肽強化真皮與表皮連接處，促進膠原蛋白合成。</p>
+                                </div>
+                                <div class="bg-blue-50/50 p-4 rounded-2xl border border-blue-50">
+                                    <strong class="text-slate-900 block mb-2 flex items-center gap-2"><i class="fa-solid fa-hand-holding-droplet text-blue-400"></i> <span data-i18n="t_lbl_exp">體感 Experience</span></strong>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_pm_p3_d2">由內而外增加真皮層含水量，喚醒肌膚鮮活氣息，帶來深層豐潤與重拾平滑觸感。</p>
+                                </div>
+                                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 shadow-sm relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 w-16 h-16 bg-emerald-100 rounded-bl-full -z-10"></div>
+                                    <strong class="text-emerald-900 block mb-2 flex items-center gap-2 relative z-10"><i class="fa-solid fa-sparkles text-emerald-500"></i> <span data-i18n="t_lbl_res">功效 Effects</span></strong>
+                                    <p class="text-[14px] text-emerald-800 leading-relaxed font-bold relative z-10" data-i18n="t_pm_p3_d3">顯著減少皺紋深度、緊緻面部輪廓、淡化斑點暗沉，打造抗光老的防護特性。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. [蘊] AUREA 鎏光潤澤精華油 -->
+                        <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-lg hover:shadow-xl transition-all flex flex-col group">
+                            <div class="relative w-full h-72 md:h-96 mb-6 rounded-2xl overflow-hidden bg-slate-50 flex items-center justify-center p-4">
+                                <img src="蘊.jpg" alt="[蘊] AUREA 鎏光潤澤精華油" class="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110">
+                            </div>
+                            <div class="flex justify-between items-start mb-5">
+                                <div>
+                                    <h5 class="font-bold text-2xl text-slate-900" data-i18n="t_pm_p4t">[蘊] AUREA 鎏光潤澤精華油</h5>
+                                    <p class="text-sm text-slate-400 mt-1 font-bold tracking-widest">[源] + [潤] + [蘊]</p>
+                                </div>
+                                <span class="bg-orange-100 text-orange-800 text-sm font-bold px-3 py-1.5 rounded-lg shrink-0 ml-2 shadow-sm" data-i18n="t_pm_p4a">極潤 / 修護</span>
+                            </div>
+                            <div class="mb-6 flex flex-wrap gap-2">
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p4_k1">高濃度 Ω-7</span>
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p4_k2">植物固醇</span>
+                                <span class="bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full" data-i18n="t_pm_p4_k3">神經醯胺</span>
+                            </div>
+                            <div class="space-y-4 mt-auto">
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <strong class="text-slate-900 block mb-2 flex items-center gap-2"><i class="fa-solid fa-gears text-slate-400"></i> <span data-i18n="t_lbl_mech">機制 Mechanism</span></strong>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_pm_p4_d1">複合脂質深度模擬天然皮脂膜結構，由神經醯胺抓取水分，植物固醇穩定雙層膜，大幅減少水分流失。</p>
+                                </div>
+                                <div class="bg-blue-50/50 p-4 rounded-2xl border border-blue-50">
+                                    <strong class="text-slate-900 block mb-2 flex items-center gap-2"><i class="fa-solid fa-hand-holding-droplet text-blue-400"></i> <span data-i18n="t_lbl_exp">體感 Experience</span></strong>
+                                    <p class="text-[14px] text-slate-600 leading-relaxed font-medium" data-i18n="t_pm_p4_d2">為極乾燥肌提供最深層脂質補給，安撫強風低溫導致的粗糙，形成隱形保護膜。</p>
+                                </div>
+                                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 shadow-sm relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 w-16 h-16 bg-emerald-100 rounded-bl-full -z-10"></div>
+                                    <strong class="text-emerald-900 block mb-2 flex items-center gap-2 relative z-10"><i class="fa-solid fa-sparkles text-emerald-500"></i> <span data-i18n="t_lbl_res">功效 Effects</span></strong>
+                                    <p class="text-[14px] text-emerald-800 leading-relaxed font-bold relative z-10" data-i18n="t_pm_p4_d3">深度修護乾裂紋理，賦予極乾與熟齡肌膚如琥珀般的自然光輝與絲緞光澤感。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 合規聲明與頁尾 -->
+            <footer class="text-sm text-slate-600 space-y-6 border-t border-slate-300 pt-16 pb-24 px-4 max-w-4xl mx-auto">
+                <div class="bg-slate-100 p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <p><strong class="text-slate-800" data-i18n="t_ft1_t">性質說明：</strong><span data-i18n="t_ft1">本品牌產品屬「一般化妝品」與「普通食品」。所有技術說明旨在詳述物理特性與研發邏輯，不具備任何醫療預防、診斷或治療效能。</span></p>
+                    <p><strong class="text-slate-800" data-i18n="t_ft2_t">數據來源：</strong><span data-i18n="t_ft2">提及之分子量 (Da)、萃取數據與實驗指標，係基於嘉義產業創新研發中心等專業機構之實驗室驗證結果。其中人參水解提取物特定組分經轉化提升至 1.28 mg/g。</span></p>
+                    <p><strong class="text-slate-800" data-i18n="t_ft3_t">體感差異：</strong><span data-i18n="t_ft3">實際保養體感與吸收效率受個人膚質、當下氣候及生活習慣影響。</span></p>
+                </div>
+                
+                <div class="text-center pt-8 opacity-90">
+                    <p class="font-bold text-slate-800 tracking-wide" data-i18n="t_ft_copy">&copy; EssZenbio 臻萃研 · 核心科學與生理適配實務</p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- 翻譯字典與控制邏輯 -->
+    <script>
+        let currentLang = 'zh-TW';
+
+        // --- 迎賓頁專用字典 ---
+        const welcomeData = {
+            'zh-TW': {
+                title: "科學創新與配方實務的完美交匯",
+                desc: "我們將尖端科學研發與精準配方工藝完美結合。從分子級的精密萃取、維持極致活性的隔離包裝，到突破屏障的物理遞送系統，每一步都經過國家級嚴謹驗證，只為將最高效的純粹能量，真實傳遞至您的肌底。",
+                guide: "請選擇您熟悉的語言開啟探索",
+                enter: "進入導讀"
+            },
+            'zh-CN': {
+                title: "科学创新与配方实务的完美交汇",
+                desc: "我们将尖端科学研发与精准配方工艺完美结合。从分子级的精密萃取、维持极致活性的隔离包装，到突破屏障的物理递送系统，每一步都经过国家级严谨验证，只为将最高效的纯粹能量，真实传递至您的肌底。",
+                guide: "请选择您熟悉的语言开启探索",
+                enter: "进入导读"
+            },
+            'en': {
+                title: "The Perfect Intersection of Scientific Innovation and Formulation",
+                desc: "We perfectly integrate cutting-edge R&D with precise formulation. From molecular-level extraction and active-isolated packaging to physical delivery systems that break through skin barriers, every step is rigorously verified to deliver the most efficient, pure energy directly to your skin.",
+                guide: "Please select your preferred language to begin",
+                enter: "Enter Hub"
+            },
+            'ja': {
+                title: "科学的革新と処方設計の完璧な融合",
+                desc: "私たちは最先端の科学的研究開発と精密な処方技術を融合させました。分子レベルの抽出、成分の活性を保つ隔離パッケージ、そして肌のバリアを突破する物理的デリバリーシステムまで、すべての工程が厳格に検証されています。最も純粋で効果的なエネルギーを肌の奥深くまで届けます。",
+                guide: "ご希望の言語を選択して探索を開始してください",
+                enter: "入場する"
+            },
+            'ko': {
+                title: "과학적 혁신과 포뮬러 실무의 완벽한 조화",
+                desc: "첨단 과학 연구 개발과 정밀한 포뮬러 기술을 완벽하게 결합했습니다. 분자 수준의 정밀 추출, 활성을 극대화하는 격리 포장, 피부 장벽을 돌파하는 물리적 전달 시스템까지 모든 단계가 엄격하게 검증되었습니다. 가장 순수하고 강력한 에너지를 피부 깊숙이 전달합니다.",
+                guide: "원하시는 언어를 선택하여 탐색을 시작하세요",
+                enter: "입장하기"
+            },
+            'vi': {
+                title: "Sự Giao Thoa Hoàn Hảo Giữa Đổi Mới Khoa Học & Công Thức",
+                desc: "Chúng tôi kết hợp hoàn hảo R&D tiên tiến với công thức chính xác. Từ chiết xuất cấp độ phân tử, bao bì cách ly bảo vệ hoạt chất, đến hệ thống phân phối vật lý vượt qua hàng rào bảo vệ da, mỗi bước đều được kiểm chứng nghiêm ngặt để mang lại năng lượng tinh khiết nhất cho làn da của bạn.",
+                guide: "Vui lòng chọn ngôn ngữ ưa thích của bạn để bắt đầu",
+                enter: "Khám Phá"
+            }
+        };
+
+        // --- 主頁 100% 完整翻譯字典 (支援 V30 結構) ---
+        const mainLangData = {
+            'zh-TW': {
+                video: '按摩.mp4', poster: '源.jpg',
+                dict: {
+                    // Nav & Hero
+                    n_rs: "科研實力", n_tech: "核心技術", n_ritual: "掌心乳化", n_prod: "產品矩陣",
+                    t_nav: "Scientific Innovation",
+                    t_h1: "臻萃研 EssZenbio<br><span class='text-emerald-400'>研發轉化與配方實務</span>",
+                    t_hdesc: "我們打破傳統保養品「工廠預混」框架，將技術創新延伸至分子轉化、活性隔離包裝與物理遞送，構建具備實質數據支撐的高效護膚生態。",
+                    
+                    // 科研實力
+                    t_rs_sub: "Research & Development", t_rs_title: "科研實力：國家級合作與製程創新",
+                    t_rs_1t: "萃取技術 / 配方研發", t_rs_1d_s: "【經濟部嘉義產業創新研發中心】", t_rs_1d_e: "匯聚頂尖研發團隊，主導深度戰略合作，確保技術領先與數據嚴謹。",
+                    t_rs_2t: "全流程嚴控", t_rs_2d: "從選料、檢驗、萃取到分析，我們建立了一套嚴謹的科學標準。",
+                    t_rs_l1_t: "純淨保證", t_rs_l1: "生產過程保證無汙染、無化學殘留，只保留植物最純粹的活性與效能。",
+                    t_rs_l2_t: "創新配方", t_rs_l2: "基於科學可驗證數據，開發出涵蓋全方位產品線，實踐整體健康哲學。",
+                    t_rs_l3_t: "智慧生態", t_rs_l3: "AI 驅動的動態健康管理，針對皮膚及多項生理指標開發出專屬的 AI 檢測演算模型。",
+                    t_rs_3t: "出品商", t_rs_3c: "臻萃研股份有限公司", t_rs_3d: "臻萃研不僅提供產品，更提供解決方案。我們自主組建了專業的 AI 研發團隊。",
+                    t_rs_4t: "生產工廠", t_rs_4t_sub: "國際標準認證廠房", t_rs_4d: "綠色標章工廠生產，確保製程符合嚴格之品質管理規範。",
+                    
+                    // 數據區
+                    t_s1t: "物理吸收門檻", t_s1u: "Dalton (Da)", t_s2t: "核心轉化活性", t_s2u: "Da (人參水解物)",
+                    t_s3t: "親膚安全性指標", t_s3u: "kD (臨界點)", t_s4t: "沙棘核心成分", t_s4u: "屏障修護寶庫",
+                    
+                    // 技術 1
+                    t_p1s: "Technology Pillar 01", t_p1t: "分子級精密轉化",
+                    t_p1_1t: "人參水解提取物技術", t_p1_1d: "克服原始皂苷分子量大、難以吸收的局限。我們透過定向酵素水解技術，將大分子皂苷轉化為分子量僅 <strong>622 Da</strong> 的 Compound K(CK)。", t_p1_1r: "精準轉化率",
+                    t_ev1: "科學實證：CK 皂苷四大功效",
+                    t_ev1_1t: "1. 緊緻撫紋（膠原蛋白雙效管理）", t_ev1_1d_a: "活化纖維母細胞 ➔ 提升 <strong>第一型膠原蛋白</strong> 合成。", t_ev1_1d_b: "顯著減少皺紋深度，恢復肌膚回彈力。",
+                    t_ev1_2t: "2. 淨白淡斑", t_ev1_2d_a: "降低 <strong>酪氨酸酶</strong> 活性 ➔ 減少黑色素合成。", t_ev1_2d_b: "預防斑點生成，淡化暗沉，達到淨白效果。",
+                    t_ev1_3t: "3. 內源性保濕", t_ev1_3d_a: "提升 <strong>玻尿酸合成酶 (HAS2)</strong> ➔ 促使肌膚製造玻尿酸。", t_ev1_3d_b: "突破表面補水限制，強化表皮防禦屏障。",
+                    t_ev1_4t: "4. 光防護與抗氧化", t_ev1_4d_a: "中和紫外線引起的 <strong>活性氧自由基 (ROS)</strong>。",
+                    t_ev1_n: "註：1.28 mg/g 屬於具備優異臨床有效性之黃金濃度",
+                    
+                    t_p1_2t: "蜂王漿蛋白溫和化路徑", t_p1_2d: "原始蜂王漿蛋白分子量巨大，具備較高少數導致過敏的可能性。我們採用研究最適合的酵素，在低溫長時間精密水解下進行結構優化。", t_p1_2s1: "親膚安全門檻", t_p1_2s2: "功能微胜肽",
+                    t_ev2: "科學實證：胜肽與王漿酸功效",
+                    t_ev2_1t: "1. 高滲透微分子化與精準去敏", t_ev2_1d_a: "酵素精準切斷致敏醣基。使保養品極度溫和，敏感肌亦可安全使用。", t_ev2_1d_b: "巨量蛋白剪裁為 <strong>< 3000 Da</strong> 水解胜肽，穿透脂質屏障。",
+                    t_ev2_2t: "2. 王漿酸 (10-HDA) 核心功效", t_ev2_2d_sub: "高脂溶性特質，極易被皮膚吸收：", t_ev2_2d_a: "促進分泌 TGF-β1，刺激第一型膠原蛋白合成，抑制破壞酵素。", t_ev2_2d_b: "上調表皮細胞絲聚蛋白表現，顯著提升自體鎖水力。", t_ev2_2d_c: "天然抗菌舒緩紅腫與發炎痘痘肌。",
+                    t_ev2_3t: "3. 短鏈胜肽群（細胞信使與營養）", t_ev2_3d_a: "中和自由基，活化細胞增殖加速修復，並抑制酪氨酸酶活性以淡化暗沉。",
+                    
+                    t_p1_3s: "沙棘全果<br>萃取實務", t_p1_3t: "大自然的維他命寶庫：精華實證", t_p1_3d: "沙棘果全果經過精準萃取與條件優化後，能有效提取出高純度、高活性的精華。分析顯示富含 <strong>維生素C、類黃酮以及 Omega-7</strong> 等關鍵營養成分。",
+                    t_p1_3_1t: "Omega-7 (Ω-7)", t_p1_3_1d: "模擬皮脂膜核心組分，修護乾裂紋理，賦予自然光輝。",
+                    t_p1_3_2t: "天然類黃酮 (1.3%)", t_p1_3_2d: "約 302 Da 微分子，優異親膚穿透力，提供高效壓力防禦力。",
+                    t_p1_3_3t: "微分子維 C (176 Da)", t_p1_3_3d: "極小分子天然具備卓越滲透力，協助肌膚維持健康透明感。",
+                    t_p1_3_4t: "植物固醇穩定雙層膜", t_p1_3_4d: "有效減少經皮水分流失 (TEWL)，鎖住肌膚水分與油脂。",
+                    t_sj_eff: "配方實體功效",
+                    t_sj_e1_t: "強效抗氧化與抵禦環境傷害", t_sj_e1_d: "高含量的類黃酮與維生素C能中和自由基，減少紫外線氧化損傷，改善暗沉提亮整體膚色。",
+                    t_sj_e2_t: "深度修護與皮脂膜屏障重建", t_sj_e2_d: "Omega-7 結構與皮脂極為相似，直接提供表皮所需脂質，加速修護受損肌膚屏障。",
+                    t_sj_e3_t: "促進膠原協同作用與抗老撫紋", t_sj_e3_d: "維生素C結合類黃酮保護機制，減緩膠原蛋白流失，提升彈性與緊緻度，發揮抗老撫紋體感。",
+
+                    // 技術 2
+                    t_p2s: "Technology Pillar 02", t_p2t: "活性隔離包裝技術",
+                    t_p2_1t: "解除成分「化學監禁」", t_p2_1d: "傳統預混產品為了維持穩定，必須添加高濃度界面劑與穩定劑。這不僅稀釋了活性濃度，更讓分子在接觸肌膚前已因長期化學交互作用而產生降解與失活。",
+                    t_p2_2t: "基底與精華分離策略", t_p2_2d: "[源]、[潤] 與活性成分完全隔離，確保核心活性在使用的瞬間維持最高新鮮動能。",
+                    t_p2_3t: "抗 UV 不透光物理守護", t_p2_3d: "活性瓶體特別添加抗 UV 成分，物理屏蔽紫外線與可見光導致的光解反應，鎖住每一滴實質研發數據產生的效能。",
+                    t_p2_ps: "Packaging Science", t_p2_psd: "物理屏障技術：確保活性指標穩定至使用前30秒",
+
+                    // 技術 3
+                    t_p3s: "Technology Pillar 03", t_p3t: "掌心瞬時物理乳化", t_p3_m: "從實務到學理的<br>革命性滲透對比",
+                    t_p3_1t: "傳統滲透率之限制", t_p3_1d: "傳統產品依賴大量界面劑形成穩定的「膠束團簇」。會將活性成分「囚禁」其中，導致難以突破 500 Da 屏障。",
+                    t_p3_2t: "EssZenbio 物理動能飛躍", t_p3_2d: "利用掌溫 (34-36°C) 與揉搓產生的物理能實現瞬時乳化。引導微分子迅速穿過角質層間隙直送肌底。",
+                    t_p3_s1: "傳統預混 (化學穩定)", t_p3_s2: "滲透有限", t_p3_s3: "瞬時物理乳化", t_p3_s4: "極效滲透", t_p3_note: "* 數據說明：物理能量激活微分子動力，打破界面劑團簇障礙。",
+
+                    // 影片區
+                    t_vs: "Application Ritual", t_vt: "實踐：掌心乳化儀式示範", t_v_m: "感受物理能量的<br>瞬間轉化", t_v_d: "透過這段短片，您可以清楚看到如何利用掌溫與摩擦力，將水相與油相精華瞬間乳化，釋放微分子成分，為肌膚帶來極致的滲透體驗。", t_v_note: "* 點擊影片或右下角按鈕即可開啟音效",
+
+                    // 總結
+                    t_sum_t: "安全性與實質活性的雙重飛躍",
+                    t_sum_1t: "極致安全性", t_sum_1d: "3.5 kDa 安全臨界點篩選與物理乳化技術，將化學少數導致過敏的可能性降至最低，守護脆弱屏障。",
+                    t_sum_2t: "實質高效能", t_sum_2d: "隔離鎖住巔峰能量，物理載體加速深層滲透，讓優質活性精華直接發揮應有的科學價值。",
+                    t_sum_3t: "生理適配性", t_sum_3d: "依據環境參數調整油水配比，根據 AI 智能檢測膚況，形成動態配方提供即時護膚實務。",
+
+                    // 產品矩陣
+                    t_pm_s: "Product Matrix", t_pm_t: "從學理到配方實務：動態產品矩陣", t_pm_d: "保養不應是繁瑣的疊加，而是根據環境與膚況的「<strong>精準調配</strong>」。我們利用不可逆的物理屏障原理，將核心基底與功效精華分離。透過掌心的「即時油水乳化美學」，讓成分精準傳遞。",
+                    t_pm_ph1: "核心基底雙引領 (即時乳化載體)", 
+                    t_pm_b1t: "[源] AQUA", t_pm_b1t_s: "仿生啟動技術", t_pm_b1_1t: "仿生皮膚邏輯：", t_pm_b1_1d: "利用微分子玻尿酸模擬天然保濕因子 (NMF)，降低防禦性張力。", t_pm_b1_2t: "滲透壓調節：", t_pm_b1_2d: "平衡離子濃度，促使乾燥細胞主動吸水。", t_pm_b1_3t: "啟動任務：", t_pm_b1_3d: "接觸第60秒即軟化僵硬角質，開啟精準快遞窗口。",
+                    t_pm_b2t: "[潤] OLEA", t_pm_b2t_s: "仿生重塑技術", t_pm_b2_1t: "脂質仿生邏輯：", t_pm_b2_1d: "以極接近人類皮脂的原生橄欖油為載體，結合神經醯胺。", t_pm_b2_2t: "物理性防護牆：", t_pm_b2_2d: "與[源]結合乳化，鑽入角質受損處填補空隙。", t_pm_b2_3t: "屏障鎖定：", t_pm_b2_3d: "建立穩定環境，防止後續加入的功效精華流失或因溫差降解。",
+                    t_pm_ph2: "四項活性精華特調 (精準滴入)",
+                    t_lbl_mech: "機制 Mechanism", t_lbl_exp: "體感 Experience", t_lbl_res: "功效 Effects",
+                    t_pm_p1t: "[丰] PLENA 蜜潤精華露", t_pm_p1a: "修護 / 提亮", t_pm_p1_k1: "蜂王漿水解胜肽", t_pm_p1_k2: "王漿酸 (10-HDA)", t_pm_p1_k3: "沙棘果萃取", t_pm_p1_d1: "[丰] PLENA 穿透脂質屏障，刺激膠原蛋白合成。結合沙棘果萃取發揮強大抗氧化作用，加速修護受損屏障。", t_pm_p1_d2: "溫和親膚，深層沁涼修護，安撫乾燥躁動，舒緩敏感或發炎紅腫不適。", t_pm_p1_d3: "改善暗沉、提亮整體膚色，提升肌膚彈性與緊緻度，達成抗老與撫平細紋。",
+                    t_pm_p2t: "[澤] ROSIDA 水漾精華露", t_pm_p2a: "淨白 / 澄淨", t_pm_p2_k1: "傳明酸", t_pm_p2_k2: "水解蜂王漿微分子胜肽", t_pm_p2_d1: "[澤] ROSIDA 傳明酸阻擋黑色素合成。配合胜肽提供肌膚重建氨基酸基礎，達到水油平衡與同步修護。", t_pm_p2_d2: "質地清爽、吸收快速且無負擔，進行高效淨白保養，維持穩定舒適水潤感。", t_pm_p2_d3: "精準防禦暗沈點，賦予肌膚「水漾」的澄淨透明度，呈現純淨發光感。",
+                    t_pm_p3t: "[炁] Qi 臻萃精華露", t_pm_p3a: "緊緻 / 撫紋", t_pm_p3_k1: "水解人參皂苷 CK", t_pm_p3_k2: "專利 Matrixyl 五胜肽", t_pm_p3_d1: "促使自體生成玻尿酸，並降低酪氨酸酶活性。五胜肽強化真皮與表皮連接處，促進膠原蛋白合成。", t_pm_p3_d2: "由內而外增加真皮層含水量，喚醒肌膚鮮活氣息，帶來深層豐潤與重拾平滑觸感。", t_pm_p3_d3: "顯著減少皺紋深度、緊緻面部輪廓、淡化斑點暗沉，打造抗光老的防護特性。",
+                    t_pm_p4t: "[蘊] AUREA 鎏光潤澤精華油", t_pm_p4a: "極潤 / 修護", t_pm_p4_k1: "高濃度 Ω-7", t_pm_p4_k2: "植物固醇", t_pm_p4_k3: "神經醯胺", t_pm_p4_d1: "複合脂質深度模擬天然皮脂膜結構，由神經醯胺抓取水分，植物固醇穩定雙層膜，大幅減少水分流失。", t_pm_p4_d2: "為極乾燥肌提供最深層脂質補給，安撫強風低溫導致的粗糙，形成隱形保護膜。", t_pm_p4_d3: "深度修護乾裂紋理，賦予極乾與熟齡肌膚如琥珀般的自然光輝與絲緞光澤感。",
+                    
+                    // Footer
+                    t_ft1_t: "性質說明：", t_ft1: "本品牌產品屬「一般化妝品」與「普通食品」。所有技術說明旨在詳述物理特性與研發邏輯，不具備任何醫療預防、診斷或治療效能。",
+                    t_ft2_t: "數據來源：", t_ft2: "提及之分子量 (Da)、萃取數據與實驗指標，係基於嘉義產業創新研發中心等專業機構之實驗室驗證結果。其中人參水解提取物特定組分經轉化提升至 1.28 mg/g。",
+                    t_ft3_t: "體感差異：", t_ft3: "實際保養體感與吸收效率受個人膚質、當下氣候及生活習慣影響。",
+                    t_ft_copy: "&copy; EssZenbio 臻萃研 · 核心科學與生理適配實務",
+
+                    // 標籤共用
+                    t_lbl_pro: "促進", t_lbl_eff: "功效", t_lbl_inh: "抑制", t_lbl_gen: "自體", t_lbl_def: "防護", t_lbl_mild: "極致溫和", t_lbl_deep: "深入肌底", t_lbl_col: "刺激膠原", t_lbl_hyd: "強化保濕", t_lbl_anti: "抑菌抗炎", t_lbl_rep: "修復淡化"
+                }
+            },
+            'zh-CN': {
+                video: '揉搓_Ch_S.mp4', poster: '潤.jpg',
+                dict: {
+                    n_rs: "科研实力", n_tech: "核心技术", n_ritual: "掌心乳化", n_prod: "产品矩阵",
+                    t_nav: "Scientific Innovation", t_h1: "臻萃研 EssZenbio<br><span class='text-emerald-400'>研发转化与配方实务</span>", t_hdesc: "我们打破传统护肤品“工厂预混”框架，将技术创新延伸至分子转化、活性隔离包装与物理递送，构建具备实质数据支撑的高效护肤生态。",
+                    t_rs_sub: "Research & Development", t_rs_title: "科研实力：国家级合作与制程创新", t_rs_1t: "萃取技术 / 配方研发", t_rs_1d_s: "【经济部嘉义产业创新研发中心】", t_rs_1d_e: "汇聚顶尖研发团队，主导深度战略合作，确保技术领先与数据严谨。", t_rs_2t: "全流程严控", t_rs_2d: "从选料、检验、萃取到分析，我们建立了一套严谨的科学标准。", t_rs_l1_t: "纯净保证", t_rs_l1: "生产过程保证无污染、无化学残留，只保留植物最纯粹的活性与效能。", t_rs_l2_t: "创新配方", t_rs_l2: "基于科学可验证数据，开发出涵盖全方位产品线，实践整体健康哲学。", t_rs_l3_t: "智慧生态", t_rs_l3: "AI 驱动的动态健康管理，针对皮肤及多项生理指标开发出专属的 AI 检测演算模型。", t_rs_3t: "出品商", t_rs_3c: "臻萃研股份有限公司", t_rs_3d: "臻萃研不仅提供产品，更提供解决方案。我们自主组建了专业的 AI 研发团队。", t_rs_4t: "生产工厂", t_rs_4t_sub: "国际标准认证厂房", t_rs_4d: "绿色标章工厂生产，确保制程符合严格之质量管理规范。",
+                    t_s1t: "物理吸收门槛", t_s1u: "Dalton (Da)", t_s2t: "核心转化活性", t_s2u: "Da (人参水解物)", t_s3t: "亲肤安全性指标", t_s3u: "kD (临界点)", t_s4t: "沙棘核心成分", t_s4u: "屏障修护宝库",
+                    t_p1s: "Technology Pillar 01", t_p1t: "分子级精密转化", t_p1_1t: "人参水解提取物技术", t_p1_1d: "克服原始皂苷分子量大、难以吸收的局限。我们透过定向酵素水解技术，将大分子皂苷转化为分子量仅 <strong>622 Da</strong> 的 Compound K(CK)。", t_p1_1r: "精准转化率",
+                    t_ev1: "科学实证：CK 皂苷四大功效", t_ev1_1t: "1. 紧致抚纹（胶原蛋白双效管理）", t_ev1_1d_a: "活化成纤维细胞 ➔ 提升 <strong>第一型胶原蛋白</strong> 合成。", t_ev1_1d_b: "显著减少皱纹深度，恢复肌肤回弹力。", t_ev1_2t: "2. 净白淡斑", t_ev1_2d_a: "降低 <strong>酪氨酸酶</strong> 活性 ➔ 减少黑色素合成。", t_ev1_2d_b: "预防斑点生成，淡化暗沉，达到净白效果。", t_ev1_3t: "3. 内源性保湿", t_ev1_3d_a: "提升 <strong>玻尿酸合成酶 (HAS2)</strong> ➔ 促使肌肤制造玻尿酸。", t_ev1_3d_b: "突破表面补水限制，强化表皮防御屏障。", t_ev1_4t: "4. 光防护与抗氧化", t_ev1_4d_a: "中和紫外线引起的 <strong>活性氧自由基 (ROS)</strong>。", t_ev1_n: "注：1.28 mg/g 属于具备优异临床有效性之黄金浓度",
+                    t_p1_2t: "蜂王浆蛋白温和化路径", t_p1_2d: "原始蜂王浆蛋白分子量巨大，具备较高少数导致过敏的可能性。我们采用研究最适合的酵素，在低温长时间精密水解下进行结构优化。", t_p1_2s1: "亲肤安全门槛", t_p1_2s2: "功能微肽",
+                    t_ev2: "科学实证：肽与王浆酸功效", t_ev2_1t: "1. 高渗透微分子化与精准去敏", t_ev2_1d_a: "酵素精准切断致敏糖基。使护肤品极度温和，敏感肌亦可安全使用。", t_ev2_1d_b: "巨量蛋白剪裁为 <strong>< 3000 Da</strong> 水解肽，穿透脂质屏障。", t_ev2_2t: "2. 王浆酸 (10-HDA) 核心功效", t_ev2_2d_sub: "高脂溶性特质，极易被皮肤吸收：", t_ev2_2d_a: "促进分泌 TGF-β1，刺激第一型胶原蛋白合成，抑制破坏酵素。", t_ev2_2d_b: "上调表皮细胞丝聚蛋白表现，显著提升自体锁水力。", t_ev2_2d_c: "天然抗菌舒缓红肿与发炎痘痘肌。", t_ev2_3t: "3. 短链肽群（细胞信使与营养）", t_ev2_3d_a: "中和自由基，活化细胞增殖加速修复，并抑制酪氨酸酶活性以淡化暗沉。",
+                    t_p1_3s: "沙棘全果<br>萃取实务", t_p1_3t: "大自然的维生素宝库：精华实证", t_p1_3d: "沙棘果全果经过精准萃取与条件优化后，能有效提取出高纯度、高活性的精华。分析显示富含 <strong>维生素C、类黄酮以及 Omega-7</strong> 等关键营养成分。", t_p1_3_1t: "Omega-7 (Ω-7)", t_p1_3_1d: "模拟皮脂膜核心组分，修护干裂纹理，赋予自然光辉。", t_p1_3_2t: "天然类黄酮 (1.3%)", t_p1_3_2d: "约 302 Da 微分子，优异亲肤穿透力，提供高效压力防御力。", t_p1_3_3t: "微分子维 C (176 Da)", t_p1_3_3d: "极小分子天然具备卓越渗透力，协助肌肤维持健康透明感。", t_p1_3_4t: "植物固醇稳定双层膜", t_p1_3_4d: "有效减少经皮水分流失 (TEWL)，锁住肌肤水分与油脂。",
+                    t_sj_eff: "配方实体功效", t_sj_e1_t: "强效抗氧化与抵御环境伤害", t_sj_e1_d: "高含量的类黄酮与维生素C能中和自由基，减少紫外线氧化损伤，改善暗沉提亮整体肤色。", t_sj_e2_t: "深度修护与皮脂膜屏障重建", t_sj_e2_d: "Omega-7 结构与皮脂极为相似，直接提供表皮所需脂质，加速修护受损肌肤屏障。", t_sj_e3_t: "促进胶原协同作用与抗老抚纹", t_sj_e3_d: "维生素C结合类黄酮保护机制，减缓胶原蛋白流失，提升弹性与紧致度，发挥抗老抚纹体感。",
+                    t_p2s: "Technology Pillar 02", t_p2t: "活性隔离包装技术", t_p2_1t: "解除成分“化学监禁”", t_p2_1d: "传统预混产品为了维持稳定，必须添加高浓度界面剂与稳定剂。这不仅稀释了活性浓度，更让分子在接触肌肤前已因长期化学交互作用而产生降解与失活。", t_p2_2t: "基底与精华分离策略", t_p2_2d: "[源]、[润] 与活性成分完全隔离，确保核心活性在使用的瞬间维持最高新鲜动能。", t_p2_3t: "抗 UV 不透光物理守护", t_p2_3d: "活性瓶体特别添加抗 UV 成分，物理屏蔽紫外线与可见光导致的光解反应，锁住每一滴实质研发数据产生的效能。", t_p2_ps: "Packaging Science", t_p2_psd: "物理屏障技术：确保活性指标稳定至使用前30秒",
+                    t_p3s: "Technology Pillar 03", t_p3t: "掌心瞬时物理乳化", t_p3_m: "从实务到学理的<br>革命性渗透对比", t_p3_1t: "传统渗透率之限制", t_p3_1d: "传统产品依赖大量界面剂形成稳定的“胶束团簇”。会将活性成分“囚禁”其中，导致难以突破 500 Da 屏障。", t_p3_2t: "EssZenbio 物理动能飞跃", t_p3_2d: "利用掌温 (34-36°C) 与揉搓产生的物理能实现瞬时乳化。引导微分子迅速穿过角质层间隙直送肌底。", t_p3_s1: "传统预混 (化学稳定)", t_p3_s2: "渗透有限", t_p3_s3: "瞬时物理乳化", t_p3_s4: "极效渗透", t_p3_note: "* 数据说明：物理能量激活微分子动力，打破界面剂团簇障碍。",
+                    t_vs: "Application Ritual", t_vt: "实践：掌心乳化仪式示范", t_v_m: "感受物理能量的<br>瞬间转化", t_v_d: "透过这段短片，您可以清楚看到如何利用掌温与摩擦力，将水相与油相精华瞬间乳化，释放微分子成分，为肌肤带来极致的渗透体验。", t_v_note: "* 点击影片或右下角按钮即可开启音效",
+                    t_sum_t: "安全性与实质活性的双重飞跃", t_sum_1t: "极致安全性", t_sum_1d: "3.5 kDa 安全临界点筛选与物理乳化技术，将化学少数导致过敏的可能性降至最低，守护脆弱屏障。", t_sum_2t: "实质高效能", t_sum_2d: "隔离锁住巅峰能量，物理载体加速深层渗透，让优质活性精华直接发挥应有的科学价值。", t_sum_3t: "生理适配性", t_sum_3d: "依据环境参数调整油水配比，根据 AI 智能检测肤况，形成动态配方提供即时护肤实务。",
+                    t_pm_s: "Product Matrix", t_pm_t: "从学理到配方实务：动态产品矩阵", t_pm_d: "保养不应是繁琐的叠加，而是根据环境与肤况的“<strong>精准调配</strong>”。我们利用不可逆的物理屏障原理，将核心基底与功效精华分离。透过掌心的“即时油水乳化美学”，让成分精准传递。",
+                    t_pm_ph1: "核心基底双引领 (即时乳化载体)", t_pm_b1t: "[源] AQUA", t_pm_b1t_s: "仿生启动技术", t_pm_b1_1t: "仿生皮肤逻辑：", t_pm_b1_1d: "利用微分子玻尿酸模拟天然保湿因子 (NMF)，降低防御性张力。", t_pm_b1_2t: "渗透压调节：", t_pm_b1_2d: "平衡离子浓度，促使干燥细胞主动吸水。", t_pm_b1_3t: "启动任务：", t_pm_b1_3d: "接触第60秒即软化僵硬角质，开启精准快递窗口。",
+                    t_pm_b2t: "[润] OLEA", t_pm_b2t_s: "仿生重塑技术", t_pm_b2_1t: "脂质仿生逻辑：", t_pm_b2_1d: "以极接近人类皮脂的原生橄榄油为载体，结合神经酰胺。", t_pm_b2_2t: "物理性防护墙：", t_pm_b2_2d: "与[源]结合乳化，钻入角质受损处填补空隙。", t_pm_b2_3t: "屏障锁定：", t_pm_b2_3d: "建立稳定环境，防止后续加入的功效精华流失或因温差降解。",
+                    t_pm_ph2: "四项活性精华特调 (精准滴入)", t_lbl_mech: "机制 Mechanism", t_lbl_exp: "体感 Experience", t_lbl_res: "功效 Effects",
+                    t_pm_p1t: "[丰] PLENA 蜜润精华露", t_pm_p1a: "修护 / 提亮", t_pm_p1_k1: "蜂王浆水解肽", t_pm_p1_k2: "王浆酸 (10-HDA)", t_pm_p1_k3: "沙棘果萃取", t_pm_p1_d1: "[丰] PLENA 穿透脂质屏障，刺激胶原蛋白合成。结合沙棘果萃取发挥强大抗氧化作用，加速修护受损屏障。", t_pm_p1_d2: "温和亲肤，深层沁凉修护，安抚干燥躁动，舒缓敏感或发炎红肿不适。", t_pm_p1_d3: "改善暗沉、提亮整体肤色，提升肌肤弹性与紧致度，达成抗老与抚平细纹。",
+                    t_pm_p2t: "[泽] ROSIDA 水漾精华露", t_pm_p2a: "净白 / 澄净", t_pm_p2_k1: "传明酸", t_pm_p2_k2: "水解蜂王浆微分子肽", t_pm_p2_d1: "[泽] ROSIDA 传明酸阻挡黑色素合成。配合肽提供肌肤重建氨基酸基础，达到水油平衡与同步修护。", t_pm_p2_d2: "质地清爽、吸收快速且无负担，进行高效净白保养，维持稳定舒适水润感。", t_pm_p2_d3: "精准防御暗沈点，赋予肌肤“水漾”的澄净透明度，呈现纯净发光感。",
+                    t_pm_p3t: "[炁] Qi 臻萃精华露", t_pm_p3a: "紧致 / 抚纹", t_pm_p3_k1: "水解人参皂苷 CK", t_pm_p3_k2: "专利 Matrixyl 五肽", t_pm_p3_d1: "促使自体生成玻尿酸，并降低酪氨酸酶活性。五肽强化真皮与表皮连接处，促进胶原蛋白合成。", t_pm_p3_d2: "由内而外增加真皮层含水量，唤醒肌肤鲜活气息，带来深层丰润与重拾平滑触感。", t_pm_p3_d3: "显著减少皱纹深度、紧致面部轮廓、淡化斑点暗沉，打造抗光老的防护特性。",
+                    t_pm_p4t: "[蕴] AUREA 鎏光润泽精华油", t_pm_p4a: "极润 / 修护", t_pm_p4_k1: "高浓度 Ω-7", t_pm_p4_k2: "植物固醇", t_pm_p4_k3: "神经酰胺", t_pm_p4_d1: "复合脂质深度模拟天然皮脂膜结构，由神经酰胺抓取水分，植物固醇稳定双层膜，大幅减少水分流失。", t_pm_p4_d2: "为极干燥肌提供最深层脂质补给，安抚强风低温导致的粗糙，形成隐形保护膜。", t_pm_p4_d3: "深度修护干裂纹理，赋予极干与熟龄肌肤如琥珀般的自然光辉与丝缎光泽感。",
+                    t_ft1_t: "性质说明：", t_ft1: "本品牌产品属“一般化妆品”与“普通食品”。所有技术说明旨在详述物理特性与研发逻辑，不具备任何医疗预防、诊断或治疗效能。", t_ft2_t: "数据来源：", t_ft2: "提及之分子量 (Da)、萃取数据与实验指标，系基于嘉义产业创新研发中心等专业机构之实验室验证结果。其中人参水解提取物特定组分经转化提升至 1.28 mg/g。", t_ft3_t: "体感差异：", t_ft3: "实际保养体感与吸收效率受个人肤质、当下气候及生活习惯影响。", t_ft_copy: "&copy; EssZenbio 臻萃研 · 核心科学与生理适配实务",
+                    t_lbl_pro: "促进", t_lbl_eff: "功效", t_lbl_inh: "抑制", t_lbl_gen: "自体", t_lbl_def: "防护", t_lbl_mild: "极致温和", t_lbl_deep: "深入肌底", t_lbl_col: "刺激胶原", t_lbl_hyd: "强化保湿", t_lbl_anti: "抑菌抗炎", t_lbl_rep: "修复淡化"
+                }
+            },
+            'en': {
+                video: '揉搓_EN.mp4', poster: '丰.jpg',
+                dict: {
+                    n_rs: "R&D Strength", n_tech: "Core Tech", n_ritual: "Emulsification", n_prod: "Products",
+                    t_nav: "Scientific Innovation", t_h1: "EssZenbio<br><span class='text-emerald-400'>R&D & Formulation</span>", t_hdesc: "We break the traditional 'factory pre-mixed' skincare framework, extending innovation to molecular transformation, active isolated packaging, and physical delivery for a highly efficient skincare ecosystem.",
+                    t_rs_sub: "Research & Development", t_rs_title: "R&D: National Collaboration & Innovation", t_rs_1t: "Extraction / Formulation", t_rs_1d_s: "[Chiayi Industry Innovation Center, MOEA]", t_rs_1d_e: "gathers top teams to lead deep strategic cooperation, ensuring leading tech.", t_rs_2t: "Strict Process Control", t_rs_2d: "From selection to analysis, we established rigorous scientific standards.", t_rs_l1_t: "Purity", t_rs_l1: "Pollution-free production retaining purest plant activity.", t_rs_l2_t: "Innovation", t_rs_l2: "Developing holistic health products based on verifiable data.", t_rs_l3_t: "Smart Eco", t_rs_l3: "AI-driven dynamic health management with exclusive algorithms.", t_rs_3t: "Producer", t_rs_3c: "EssZen Biotechnics, Co., Ltd.", t_rs_3d: "We provide solutions. Our AI R&D team develops exclusive algorithms.", t_rs_4t: "Manufacturing", t_rs_4t_sub: "International Standard Plant", t_rs_4d: "Green Label factory production ensuring strict quality management.",
+                    t_s1t: "Absorption Threshold", t_s1u: "Dalton (Da)", t_s2t: "Core Transform Active", t_s2u: "Da (Ginseng)", t_s3t: "Safety Index", t_s3u: "kD (Limit)", t_s4t: "Sea Buckthorn Core", t_s4u: "Barrier Repair",
+                    t_p1s: "Technology Pillar 01", t_p1t: "Molecular Transformation", t_p1_1t: "Ginseng Hydrolysate Tech", t_p1_1d: "Overcoming large saponin limits. Through enzymatic hydrolysis, we convert macro-saponins into Compound K (CK) at only <strong>622 Da</strong>.", t_p1_1r: "Conversion Rate",
+                    t_ev1: "Evidence: 4 Benefits of CK", t_ev1_1t: "1. Firming & Anti-Wrinkle", t_ev1_1d_a: "Activates fibroblasts ➔ Boosts <strong>Type I Collagen</strong>.", t_ev1_1d_b: "Reduces wrinkle depth, restores elasticity.", t_ev1_2t: "2. Brightening", t_ev1_2d_a: "Reduces <strong>Tyrosinase</strong> ➔ Decreases melanin.", t_ev1_2d_b: "Prevents spots, fades dullness for a glowing effect.", t_ev1_3t: "3. Hydration", t_ev1_3d_a: "Increases <strong>HAS2</strong> ➔ Promotes self-hydration.", t_ev1_3d_b: "Breaks surface limits, strengthens barrier.", t_ev1_4t: "4. Antioxidant", t_ev1_4d_a: "Neutralizes UV-induced <strong>ROS</strong>.", t_ev1_n: "Note: 1.28 mg/g is the golden concentration for clinical efficacy.",
+                    t_p1_2t: "Gentle Royal Jelly Pathway", t_p1_2d: "Raw Royal Jelly Proteins are massive. We optimize structure via precise low-temperature hydrolysis to reduce allergy risks.", t_p1_2s1: "Safety Threshold", t_p1_2s2: "Micro-peptides",
+                    t_ev2: "Evidence: Peptides & 10-HDA", t_ev2_1t: "1. High Penetration", t_ev2_1d_a: "Cleaves allergenic glycans. Extremely gentle for sensitive skin.", t_ev2_1d_b: "Trimmed into <strong>< 3000 Da</strong> peptides to penetrate lipid barriers.", t_ev2_2t: "2. 10-HDA Benefits", t_ev2_2d_sub: "Highly fat-soluble:", t_ev2_2d_a: "Stimulates collagen synthesis, inhibits destructive enzymes.", t_ev2_2d_b: "Up-regulates filaggrin to enhance self-hydration.", t_ev2_2d_c: "Natural antibacterial properties soothe acne-prone skin.", t_ev2_3t: "3. Cellular Messengers", t_ev2_3d_a: "Neutralizes ROS, activates cell proliferation, and accelerates repair.",
+                    t_p1_3s: "Sea Buckthorn<br>Extraction", t_p1_3t: "Vitamin Treasure: Efficacy", t_p1_3d: "Precise extraction yields high-purity essence rich in <strong>Vit C, Flavonoids, and Omega-7</strong>.", t_p1_3_1t: "Omega-7 (Ω-7)", t_p1_3_1d: "Mimics sebum to repair cracked textures and impart a natural glow.", t_p1_3_2t: "Flavonoids (1.3%)", t_p1_3_2d: "302 Da micro-molecules offer excellent environmental defense.", t_p1_3_3t: "Micro Vit C (176 Da)", t_p1_3_3d: "Outstanding penetration helps maintain healthy transparency.", t_p1_3_4t: "Phytosterol Bilayer", t_p1_3_4d: "Reduces TEWL, locking in moisture and lipids.",
+                    t_sj_eff: "Formulation Efficacy", t_sj_e1_t: "Strong Antioxidant Defense", t_sj_e1_d: "High Vit C & Flavonoids neutralize free radicals to improve dullness.", t_sj_e2_t: "Deep Repair & Barrier Rebuild", t_sj_e2_d: "Omega-7 provides essential lipids to repair damaged barriers.", t_sj_e3_t: "Collagen Synergy & Anti-aging", t_sj_e3_d: "Vit C promotes collagen generation to restore elasticity.",
+                    t_p2s: "Technology Pillar 02", t_p2t: "Active Isolated Packaging", t_p2_1t: "Breaking Chemical Imprisonment", t_p2_1d: "Pre-mixed products rely on heavy surfactants, diluting active concentrations and causing degradation before use.", t_p2_2t: "Separation Strategy", t_p2_2d: "[AQUA] & [OLEA] are isolated from actives to ensure peak freshness.", t_p2_3t: "Anti-UV Physical Shield", t_p2_3d: "Bottle features anti-UV components to shield against photolysis.", t_p2_ps: "Packaging Science", t_p2_psd: "Ensures active stability up to 30 seconds before use.",
+                    t_p3s: "Technology Pillar 03", t_p3t: "Instant Emulsification", t_p3_m: "Revolutionary Penetration", t_p3_1t: "Traditional Limits", t_p3_1d: "Traditional micelle clusters trap actives, making it hard to breach the 500 Da barrier.", t_p3_2t: "Physical Kinetics Leap", t_p3_2d: "Utilizes palm temperature and friction for instant emulsification to quickly penetrate the stratum corneum.", t_p3_s1: "Traditional Pre-mixed", t_p3_s2: "Limited", t_p3_s3: "Instant Emulsification", t_p3_s4: "Maximum", t_p3_note: "* Note: Physical energy breaks micelle barriers.",
+                    t_vs: "Application Ritual", t_vt: "Palm Emulsification Ritual", t_v_m: "Experience Physical<br>Transformation", t_v_d: "Watch how palm warmth instantly emulsifies water and oil essences for ultimate penetration.", t_v_note: "* Click to enable sound",
+                    t_sum_t: "Dual Leap in Safety and Efficacy", t_sum_1t: "Ultimate Safety", t_sum_1d: "3.5 kDa screening and physical emulsification minimize allergy risks.", t_sum_2t: "Substantive Efficacy", t_sum_2d: "Isolation locks in peak energy, accelerating deep penetration.", t_sum_3t: "Adaptability", t_sum_3d: "Adjusts oil-water ratios based on environment and skin state.",
+                    t_pm_s: "Product Matrix", t_pm_t: "Dynamic Product Matrix", t_pm_d: "Skincare should be '<strong>precise dispensing</strong>' based on environment and skin condition. We use physical barrier principles to separate base and essence.",
+                    t_pm_ph1: "Phase 1: Dual Bases", t_pm_b1t: "[AQUA]", t_pm_b1t_s: "Biomimetic Activation", t_pm_b1_1t: "Biomimetic Logic:", t_pm_b1_1d: "Simulates NMF to reduce defensive tension.", t_pm_b1_2t: "Osmotic Reg:", t_pm_b1_2d: "Balances ions, prompting cells to absorb water.", t_pm_b1_3t: "Task:", t_pm_b1_3d: "Softens keratin in 60s, opening absorption windows.",
+                    t_pm_b2t: "[OLEA]", t_pm_b2t_s: "Biomimetic Reshaping", t_pm_b2_1t: "Lipid Logic:", t_pm_b2_1d: "Uses native olive oil close to human sebum.", t_pm_b2_2t: "Physical Wall:", t_pm_b2_2d: "Fills gaps in damaged stratum corneum.", t_pm_b2_3t: "Barrier Lock:", t_pm_b2_3d: "Prevents active essence loss.",
+                    t_pm_ph2: "Phase 2: Active Essences", t_lbl_mech: "Mechanism", t_lbl_exp: "Experience", t_lbl_res: "Effects",
+                    t_pm_p1t: "[PLENA] Rich Essence", t_pm_p1a: "Repair / Brighten", t_pm_p1_k1: "Royal Jelly Peptides", t_pm_p1_k2: "10-HDA", t_pm_p1_k3: "Sea Buckthorn", t_pm_p1_d1: "[PLENA] stimulates collagen synthesis and provides powerful antioxidant action to repair damaged barriers.", t_pm_p1_d2: "Gentle and skin-friendly, providing deep cooling repair and soothing sensitive skin.", t_pm_p1_d3: "Improves dullness, restores elasticity, and smooths fine lines.",
+                    t_pm_p2t: "[ROSIDA] Aqua Essence", t_pm_p2a: "Whitening / Clarity", t_pm_p2_k1: "Tranexamic Acid", t_pm_p2_k2: "Royal Jelly Peptides", t_pm_p2_d1: "[ROSIDA] blocks melanin synthesis paths and provides amino acids for skin reconstruction.", t_pm_p2_d2: "Refreshing and absorbs quickly for high-efficiency whitening maintenance.", t_pm_p2_d3: "Defends against dark spots, presenting a pure, glowing clarity.",
+                    t_pm_p3t: "[Qi] Supreme Essence", t_pm_p3a: "Firming / Anti-Wrinkle", t_pm_p3_k1: "Ginseng Saponin CK", t_pm_p3_k2: "Matrixyl Peptides", t_pm_p3_d1: "Promotes endogenous HA and strengthens dermal junctions to boost collagen.", t_pm_p3_d2: "Increases dermal water content, bringing a deep plumping touch.", t_pm_p3_d3: "Significantly reduces wrinkle depth and firms facial contours.",
+                    t_pm_p4t: "[AUREA] Golden Oil", t_pm_p4a: "Ultra-Rich / Repair", t_pm_p4_k1: "High Ω-7", t_pm_p4_k2: "Phytosterols", t_pm_p4_k3: "Ceramides", t_pm_p4_d1: "Deeply simulates natural sebum structure to drastically reduce water loss.", t_pm_p4_d2: "Provides deep lipid replenishment for extremely dry skin, forming a protective film.", t_pm_p4_d3: "Deeply repairs cracked textures, giving mature skin a natural amber glow.",
+                    t_ft1_t: "Statement:", t_ft1: "These are 'general cosmetics'. Descriptions detail physical properties and R&D logic without medical efficacy.", t_ft2_t: "Data Source:", t_ft2: "Molecular weights and data are based on lab verifications by professional institutions.", t_ft3_t: "Variance:", t_ft3: "Experience varies by skin type, climate, and habits.", t_ft_copy: "&copy; EssZenbio"
+                }
+            },
+            'ja': {
+                video: '揉搓_JP.mp4', poster: '澤.jpg',
+                dict: {
+                    n_rs: "研究開発", n_tech: "コア技術", n_ritual: "瞬間乳化", n_prod: "製品群",
+                    t_nav: "Scientific Innovation", t_h1: "EssZenbio<br><span class='text-emerald-400'>研究開発と処方設計の実践</span>", t_hdesc: "従来の「工場事前混合」の枠組みを打破し、分子変換、隔離パッケージ、物理的デリバリーへ技術革新を拡張し、高効率なスキンケアエコシステムを構築します。",
+                    t_rs_sub: "Research & Development", t_rs_title: "研究開発力：国家レベルの協力と革新", t_rs_1t: "抽出技術 / 処方開発", t_rs_1d_s: "【経済部 嘉義産業革新研究開発センター】", t_rs_1d_e: "トップレベルの研究チームを集め、戦略的協力を主導しています。", t_rs_2t: "全工程の厳格な管理", t_rs_2d: "原料の選定から分析に至るまで、厳格な科学的基準を確立しています。", t_rs_l1_t: "純度の保証", t_rs_l1: "無汚染・化学残留物ゼロを保証し、植物の純粋な活性を保持します。", t_rs_l2_t: "革新的な処方", t_rs_l2: "科学的に検証可能なデータに基づき、製品ラインを開発。", t_rs_l3_t: "スマートエコ", t_rs_l3: "AI駆動の動的な健康管理システム。", t_rs_3t: "販売元", t_rs_3c: "EssZen Biotechnics, Co., Ltd.", t_rs_3d: "製品だけでなく、ソリューションを提供します。", t_rs_4t: "製造工場", t_rs_4t_sub: "国際標準認証工場", t_rs_4d: "グリーンラベル工場での生産により、品質基準を確保。",
+                    t_s1t: "吸収の限界", t_s1u: "Dalton (Da)", t_s2t: "コア変換活性", t_s2u: "Da (高麗人参)", t_s3t: "肌安全性指標", t_s3u: "kD (臨界点)", t_s4t: "サジーコア成分", t_s4u: "バリア修復",
+                    t_p1s: "Technology Pillar 01", t_p1t: "分子レベルの精密変換", t_p1_1t: "高麗人参加水分解技術", t_p1_1d: "吸収されにくい巨大なサポニンの限界を克服。酵素加水分解技術により、分子量わずか <strong>622 Da</strong> のCompound K (CK)に変換します。", t_p1_1r: "精密変換率",
+                    t_ev1: "科学的実証：CKサポニンの4大効果", t_ev1_1t: "1. ハリとシワ対策", t_ev1_1d_a: "線維芽細胞を活性化 ➔ <strong>I型コラーゲン</strong>の合成を促進。", t_ev1_1d_b: "シワを減少させ、肌の弾力を回復します。", t_ev1_2t: "2. 美白とシミ対策", t_ev1_2d_a: "<strong>チロシナーゼ</strong>活性を低下 ➔ メラニン合成を減少。", t_ev1_2d_b: "シミを防ぎ、透明感のある肌へ導きます。", t_ev1_3t: "3. 内因性保湿", t_ev1_3d_a: "<strong>HAS2</strong>の発現を高め、肌自らのヒアルロン酸生成を促進。", t_ev1_3d_b: "表面の保湿を超え、バリア機能を強化します。", t_ev1_4t: "4. 光防御と抗酸化", t_ev1_4d_a: "紫外線による<strong>活性酸素 (ROS)</strong>を効率的に中和。", t_ev1_n: "注：1.28 mg/gは優れた臨床的有効性を持つ黄金濃度です。",
+                    t_p1_2t: "ローヤルゼリータンパクの低刺激化", t_p1_2d: "分子量が大きくアレルギーを引き起こす可能性のあるタンパク質を、低温での精密な加水分解により最適化しています。", t_p1_2s1: "肌安全性しきい値", t_p1_2s2: "機能性微小ペプチド",
+                    t_ev2: "科学的実証：ペプチドとデセン酸の効果", t_ev2_1t: "1. 高浸透とアレルギー低減", t_ev2_1d_a: "アレルギーの原因となる糖鎖を切断し、極めて低刺激に。", t_ev2_1d_b: "<strong>< 3000 Da</strong>のペプチドが脂質バリアを透過。", t_ev2_2t: "2. デセン酸 (10-HDA) の効果", t_ev2_2d_sub: "脂溶性が高く吸収されやすい：", t_ev2_2d_a: "TGF-β1の分泌を促進し、コラーゲン合成を刺激。", t_ev2_2d_b: "自らの保水力を高めます。", t_ev2_2d_c: "天然の抗菌特性でニキビ肌を鎮静化。", t_ev2_3t: "3. 短鎖ペプチド群", t_ev2_3d_a: "活性酸素を中和し、細胞の増殖を活性化させ修復を加速します。",
+                    t_p1_3s: "サジー全果実<br>抽出技術", t_p1_3t: "自然のビタミンの宝庫", t_p1_3d: "サジー果実から高純度・高活性の美容成分を抽出。<strong>ビタミンC、フラボノイド、Omega-7</strong>を豊富に含みます。", t_p1_3_1t: "Omega-7 (Ω-7)", t_p1_3_1d: "皮脂膜を模倣し、ひび割れを修復します。", t_p1_3_2t: "天然フラボノイド (1.3%)", t_p1_3_2d: "302 Daの微小分子が環境ストレスから肌を守ります。", t_p1_3_3t: "微小分子ビタミンC (176 Da)", t_p1_3_3d: "極小分子が浸透力を発揮し、透明感を維持します。", t_p1_3_4t: "植物ステロール安定二重膜", t_p1_3_4d: "経皮水分蒸散量 (TEWL) を効果的に減らします。",
+                    t_sj_eff: "処方の効果", t_sj_e1_t: "強力な抗酸化作用", t_sj_e1_d: "ビタミンCとフラボノイドが活性酸素を中和し、くすみを改善します。", t_sj_e2_t: "バリア再構築", t_sj_e2_d: "Omega-7が皮脂に必要な脂質を供給し、ダメージを修復します。", t_sj_e3_t: "コラーゲン生成とエイジングケア", t_sj_e3_d: "ビタミンCがコラーゲン生成を促進し、ハリと弾力を高めます。",
+                    t_p2s: "Technology Pillar 02", t_p2t: "活性隔離パッケージ技術", t_p2_1t: "「化学的制限」の解除", t_p2_1d: "従来の製品は安定性を保つため高濃度の界面活性剤が必要で、肌に触れる前に成分が劣化します。", t_p2_2t: "分離戦略", t_p2_2d: "[AQUA] と [OLEA] は活性成分から隔離され、使用する瞬間に最高の鮮度を保ちます。", t_p2_3t: "UVカット物理的保護", t_p2_3d: "遮光ボトルで紫外線による光分解を防ぎます。", t_p2_ps: "Packaging Science", t_p2_psd: "使用前30秒まで成分を安定維持",
+                    t_p3s: "Technology Pillar 03", t_p3t: "瞬間物理乳化", t_p3_m: "革新的な浸透力の比較", t_p3_1t: "従来の浸透率の限界", t_p3_1d: "巨大な「ミセルクラスター」を形成し、成分が500 Daの壁を越えにくくなります。", t_p3_2t: "物理的エネルギーの飛躍", t_p3_2d: "手のひらの温度と摩擦で瞬間的に乳化。角質層の隙間を素早く通過します。", t_p3_s1: "従来の事前混合", t_p3_s2: "限定的", t_p3_s3: "瞬間物理乳化", t_p3_s4: "極限の浸透力", t_p3_note: "* データ：物理的エネルギーがミセル障壁を打破します。",
+                    t_vs: "Application Ritual", t_vt: "実践：手のひら乳化の儀式", t_v_m: "瞬間的な<br>変換を体感", t_v_d: "手のひらの温度と摩擦を利用して水相と油相を瞬時に乳化させ、究極の浸透を体験する方法をご覧ください。", t_v_note: "* クリックで音声ON",
+                    t_sum_t: "安全性と実質的な活性の飛躍", t_sum_1t: "究極の安全性", t_sum_1d: "3.5 kDaの安全しきい値と物理的乳化技術により、アレルギーを最小限に抑えます。", t_sum_2t: "実質的な高効能", t_sum_2d: "隔離によりエネルギーを保ち、物理的キャリアが深層への浸透を加速させます。", t_sum_3t: "生理的適応性", t_sum_3d: "環境とAI肌診断に応じて油分と水分の比率を調整します。",
+                    t_pm_s: "Product Matrix", t_pm_t: "ダイナミックな製品マトリックス", t_pm_d: "スキンケアは環境や肌の状態に合わせた「<strong>精密な調合</strong>」です。物理的バリアの原理を利用し、ベースと美容液を分離しています。",
+                    t_pm_ph1: "Phase 1: コアベース", t_pm_b1t: "[AQUA]", t_pm_b1t_s: "バイオミメティック技術", t_pm_b1_1t: "バイオミメティック：", t_pm_b1_1d: "天然保湿因子 (NMF) を模倣。", t_pm_b1_2t: "浸透圧調節：", t_pm_b1_2d: "イオン濃度を整え、細胞に水分を吸収させます。", t_pm_b1_3t: "起動：", t_pm_b1_3d: "60秒で角質を柔らかくし、浸透ルートを開きます。",
+                    t_pm_b2t: "[OLEA]", t_pm_b2t_s: "バリア再構築技術", t_pm_b2_1t: "脂質ロジック：", t_pm_b2_1d: "皮脂に近いオリーブオイルを使用。", t_pm_b2_2t: "物理的保護壁：", t_pm_b2_2d: "角質のダメージ部分に入り込みます。", t_pm_b2_3t: "バリアロック：", t_pm_b2_3d: "美容液成分の流失を防ぎます。",
+                    t_pm_ph2: "Phase 2: 活性美容液", t_lbl_mech: "メカニズム", t_lbl_exp: "体感", t_lbl_res: "効果",
+                    t_pm_p1t: "[PLENA] リッチエッセンス", t_pm_p1a: "修復 / トーンアップ", t_pm_p1_k1: "ローヤルゼリーペプチド", t_pm_p1_k2: "デセン酸", t_pm_p1_k3: "サジーエキス", t_pm_p1_d1: "[PLENA] はコラーゲン合成を刺激し、サジーエキスが抗酸化作用を発揮します。", t_pm_p1_d2: "マイルドで肌に優しく、乾燥や敏感肌を鎮静化します。", t_pm_p1_d3: "くすみを改善し、肌の弾力とハリを高め、エイジングケアを実現します。",
+                    t_pm_p2t: "[ROSIDA] アクアエッセンス", t_pm_p2a: "美白 / 透明感", t_pm_p2_k1: "トラネキサム酸", t_pm_p2_k2: "ローヤルゼリーペプチド", t_pm_p2_d1: "[ROSIDA] はメラニン合成をブロックし、肌の再構築に必要なアミノ酸を供給します。", t_pm_p2_d2: "さっぱりとしたテクスチャーで素早く吸収され、透明感を保ちます。", t_pm_p2_d3: "シミを正確に防御し、透明感のある輝きを与えます。",
+                    t_pm_p3t: "[Qi] シュープリームエッセンス", t_pm_p3a: "ハリ / シワ対策", t_pm_p3_k1: "高麗人参サポニンCK", t_pm_p3_k2: "Matrixylペプチド", t_pm_p3_d1: "自らのヒアルロン酸生成を促進し、ペプチドが真皮を強化します。", t_pm_p3_d2: "内側から水分量を増やし、ふっくらとした滑らかな肌触りをもたらします。", t_pm_p3_d3: "シワの深さを減少させ、シミを薄くし、光老化を防ぎます。",
+                    t_pm_p4t: "[AUREA] ゴールデンオイル", t_pm_p4a: "超保湿 / 修復", t_pm_p4_k1: "高濃度 Ω-7", t_pm_p4_k2: "植物ステロール", t_pm_p4_k3: "セラミド", t_pm_p4_d1: "天然の皮脂膜を深く模倣し、水分の喪失を大幅に減らします。", t_pm_p4_d2: "極度の乾燥肌に深い脂質を補給し、見えない保護膜を形成します。", t_pm_p4_d3: "ひび割れを深く修復し、琥珀のような自然な輝きを与えます。",
+                    t_ft1_t: "性質説明：", t_ft1: "本製品は「一般化粧品」です。技術的な説明は物理的特性を詳述するものであり、医療的効能はありません。", t_ft2_t: "データ出典：", t_ft2: "分子量や抽出データは専門機関における検証結果に基づいています。", t_ft3_t: "体感の違い：", t_ft3: "実際の体感や吸収率は、個人の肌質や気候によって異なります。", t_ft_copy: "&copy; EssZenbio"
+                }
+            },
+            'ko': {
+                video: '揉搓_KO.mp4', poster: '炁.jpg',
+                dict: {
+                    n_rs: "연구 개발", n_tech: "핵심 기술", n_ritual: "순간 유화", n_prod: "제품군",
+                    t_nav: "Scientific Innovation", t_h1: "EssZenbio<br><span class='text-emerald-400'>연구 개발 및 포뮬러 실무</span>", t_hdesc: "기존 스킨케어의 '공장 사전 혼합' 틀을 깨고 기술 혁신을 분자 변환, 활성 격리 포장 및 물리적 전달로 확장하여 효율적인 스킨케어 생태계를 구축합니다.",
+                    t_rs_sub: "Research & Development", t_rs_title: "연구 개발 역량: 국가적 협력 및 제조 혁신", t_rs_1t: "추출 기술 / 포뮬러 개발", t_rs_1d_s: "【경제부 자이 산업 혁신 연구 개발 센터】", t_rs_1d_e: "최고 연구 팀이 모여 전략적 협력을 주도합니다.", t_rs_2t: "전 공정 엄격 관리", t_rs_2d: "원료 선정에서 분석까지 엄격한 과학적 기준을 확립했습니다.", t_rs_l1_t: "순수함 보장", t_rs_l1: "오염 및 화학 잔류물이 없는 생산 공정으로 순수한 활성만 유지합니다.", t_rs_l2_t: "혁신적 포뮬러", t_rs_l2: "검증 가능한 데이터를 기반으로 제품 라인을 개발합니다.", t_rs_l3_t: "스마트 생태계", t_rs_l3: "AI 기반의 동적 건강 관리 시스템.", t_rs_3t: "제조판매업자", t_rs_3c: "EssZen Biotechnics, Co., Ltd.", t_rs_3d: "제품을 넘어 AI 분석 모델을 통한 솔루션을 제공합니다.", t_rs_4t: "제조업자", t_rs_4t_sub: "국제 표준 인증 공장", t_rs_4d: "친환경 마크 공장 생산으로 엄격한 품질 관리 기준을 준수합니다.",
+                    t_s1t: "물리적 흡수 한계점", t_s1u: "Dalton (Da)", t_s2t: "핵심 변환 활성", t_s2u: "Da (인삼 가수분해물)", t_s3t: "피부 안전성 지표", t_s3u: "kD (임계점)", t_s4t: "산자나무 핵심성분", t_s4u: "장벽 복구의 보고",
+                    t_p1s: "Technology Pillar 01", t_p1t: "분자 수준의 정밀 변환", t_p1_1t: "인삼 가수분해 추출 기술", t_p1_1d: "흡수가 어려운 큰 사포닌 분자의 한계를 극복. 효소 가수분해 기술을 통해 거대 분자 사포닌을 분자량 <strong>622 Da</strong>의 Compound K(CK)로 변환합니다.", t_p1_1r: "정밀 변환율",
+                    t_ev1: "과학적 입증: CK 사포닌 4대 효능", t_ev1_1t: "1. 탄력 및 주름 개선", t_ev1_1d_a: "섬유아세포를 활성화 ➔ <strong>제1형 콜라겐</strong> 합성을 촉진.", t_ev1_1d_b: "주름 깊이를 눈에 띄게 줄여줍니다.", t_ev1_2t: "2. 미백 및 잡티 완화", t_ev1_2d_a: "<strong>티로시나아제</strong> 활성 억제 ➔ 멜라닌 합성 감소.", t_ev1_2d_b: "맑고 투명한 미백 효과를 제공합니다.", t_ev1_3t: "3. 내인성 보습", t_ev1_3d_a: "<strong>HAS2</strong> 발현을 증가시켜 피부 스스로 수분을 채웁니다.", t_ev1_3d_b: "표면 보습의 한계를 극복하고 장벽을 강화합니다.", t_ev1_4t: "4. 광보호 및 항산화", t_ev1_4d_a: "자외선에 의한 <strong>활성산소(ROS)</strong>를 중화하여 광노화를 방지합니다.", t_ev1_n: "참고: 1.28 mg/g은 우수한 임상적 유효성을 지닌 황금 농도입니다.",
+                    t_p1_2t: "로얄젤리 단백질 저자극화", t_p1_2d: "분자량이 큰 로얄젤리 단백질의 알레르기 유발 가능성을 줄이기 위해, 저온에서 정밀하게 가수분해하여 구조를 최적화했습니다.", t_p1_2s1: "피부 안전 임계값", t_p1_2s2: "기능성 미세 펩타이드",
+                    t_ev2: "과학적 입증: 펩타이드 및 10-HDA 효능", t_ev2_1t: "1. 고침투 및 알레르기 저감", t_ev2_1d_a: "알레르기 유발 당사슬을 절단하여 민감성 피부에도 안전합니다.", t_ev2_1d_b: "<strong>< 3000 Da</strong> 펩타이드가 지질 장벽을 쉽게 통과합니다.", t_ev2_2t: "2. 10-HDA 핵심 효능", t_ev2_2d_sub: "고지용성으로 피부에 쉽게 흡수됩니다:", t_ev2_2d_a: "콜라겐 합성을 자극하고 파괴 효소를 억제합니다.", t_ev2_2d_b: "피부 스스로의 보습력을 높입니다.", t_ev2_2d_c: "천연 항균 특성으로 트러블 피부를 진정시킵니다.", t_ev2_3t: "3. 단쇄 펩타이드 그룹", t_ev2_3d_a: "활성산소를 중화하고 세포 증식을 활성화하여 피부 재생을 가속화합니다.",
+                    t_p1_3s: "산자나무 열매<br>추출 기술", t_p1_3t: "자연의 비타민 보고: 성분과 효능", t_p1_3d: "정밀 추출을 통해 고순도 및 고활성 에센스를 추출. <strong>비타민 C, 플라보노이드 및 Omega-7</strong>이 풍부합니다.", t_p1_3_1t: "Omega-7 (Ω-7)", t_p1_3_1d: "피지막 핵심 성분을 모방하여 갈라진 피부를 복구합니다.", t_p1_3_2t: "천연 플라보노이드 (1.3%)", t_p1_3_2d: "뛰어난 침투력으로 환경 스트레스에 방어합니다.", t_p1_3_3t: "미세 분자 비타민 C (176 Da)", t_p1_3_3d: "초미세 분자로 맑고 건강한 피부 투명감을 유지합니다.", t_p1_3_4t: "식물성 스테롤 안정화 이중막", t_p1_3_4d: "경피 수분 손실(TEWL)을 효과적으로 줄입니다.",
+                    t_sj_eff: "포뮬러 효능", t_sj_e1_t: "강력한 항산화 및 환경 손상 방어", t_sj_e1_d: "플라보노이드와 비타민 C가 활성산소를 중화하여 칙칙함을 개선합니다.", t_sj_e2_t: "깊은 수리 및 피지막 장벽 재건", t_sj_e2_d: "Omega-7이 표피에 필요한 지질을 직접 제공하여 손상된 장벽을 수리합니다.", t_sj_e3_t: "콜라겐 시너지 및 안티에이징", t_sj_e3_d: "비타민 C가 콜라겐 생성을 촉진하여 탄력을 높이고 주름을 완화합니다.",
+                    t_p2s: "Technology Pillar 02", t_p2t: "활성 격리 포장 기술", t_p2_1t: "성분의 '화학적 한계' 해제", t_p2_1d: "기존 제품은 계면활성제를 다량 사용하여, 피부에 닿기 전 성분이 분해되는 문제가 있었습니다.", t_p2_2t: "베이스와 에센스 분리 전략", t_p2_2d: "[AQUA]와 [OLEA]는 활성 성분과 완전히 분리되어 사용 순간 최고의 신선도를 유지합니다.", t_p2_3t: "자외선 차단 물리적 보호", t_p2_3d: "특수 용기가 자외선으로 인한 광분해 반응을 차단합니다.", t_p2_ps: "Packaging Science", t_p2_psd: "사용 전 30초까지 성분 안정성 유지",
+                    t_p3s: "Technology Pillar 03", t_p3t: "손바닥 순간 물리적 유화", t_p3_m: "혁신적인 피부 침투력 비교", t_p3_1t: "기존 흡수율의 한계", t_p3_1d: "기존 제품은 분자가 커서 500 Da 장벽을 통과하기 어렵습니다.", t_p3_2t: "물리적 에너지의 도약", t_p3_2d: "손바닥 온도(34-36°C)와 마찰을 이용해 순식간에 유화시켜 피부 깊숙이 전달되도록 합니다.", t_p3_s1: "기존 사전 혼합 제품", t_p3_s2: "제한된 침투", t_p3_s3: "순간 물리적 유화", t_p3_s4: "극한의 침투력", t_p3_note: "* 데이터: 물리적 에너지가 미셀 장벽을 깨뜨립니다.",
+                    t_vs: "Application Ritual", t_vt: "실습: 손바닥 유화 과정 시연", t_v_m: "물리적 에너지의<br>순간적인 변환을 느껴보세요", t_v_d: "이 영상을 통해 손바닥의 온도와 마찰을 활용하여 에센스를 즉각적으로 유화시켜 궁극의 흡수력을 경험하는 방법을 확인하세요.", t_v_note: "* 클릭하여 소리 켜기",
+                    t_sum_t: "안전성과 실질적 활성도의 도약", t_sum_1t: "궁극의 안전성", t_sum_1d: "3.5 kDa 안전 임계점 스크리닝과 물리적 유화 기술로 알레르기 가능성을 최소화합니다.", t_sum_2t: "실질적 고효능", t_sum_2d: "격리 보관으로 활성을 극대화하고 깊은 침투를 도와 에센스의 과학적 가치를 실현합니다.", t_sum_3t: "생리학적 적응성", t_sum_3d: "환경 매개변수에 따라 유수분 비율을 조절하고 맞춤형 스킨케어를 제공합니다.",
+                    t_pm_s: "Product Matrix", t_pm_t: "다이내믹 제품 매트릭스", t_pm_d: "스킨케어는 단순한 덧바르기가 아니라 환경과 피부 상태에 따른 '<strong>정밀한 배합</strong>'이어야 합니다. 물리적 장벽 원리를 이용하여 베이스와 효능 에센스를 분리합니다.",
+                    t_pm_ph1: "Phase 1: 핵심 베이스", t_pm_b1t: "[AQUA]", t_pm_b1t_s: "생체 모방 활성화", t_pm_b1_1t: "생체 모방:", t_pm_b1_1d: "천연 보습 인자(NMF)를 모방하여 방어력을 낮춥니다.", t_pm_b1_2t: "삼투압 조절:", t_pm_b1_2d: "세포가 수분을 주도적으로 흡수하게 합니다.", t_pm_b1_3t: "시작:", t_pm_b1_3d: "60초 만에 각질을 부드럽게 만들어 흡수 경로를 엽니다.",
+                    t_pm_b2t: "[OLEA]", t_pm_b2t_s: "생체 모방 재구성", t_pm_b2_1t: "지질 모방:", t_pm_b2_1d: "인간의 피지와 유사한 올리브 오일을 사용합니다.", t_pm_b2_2t: "보호벽:", t_pm_b2_2d: "손상된 각질을 채우고 보호막을 형성합니다.", t_pm_b2_3t: "장벽 잠금:", t_pm_b2_3d: "에센스의 유실을 방지합니다.",
+                    t_pm_ph2: "Phase 2: 4가지 활성 에센스", t_lbl_mech: "메커니즘", t_lbl_exp: "사용감", t_lbl_res: "효과",
+                    t_pm_p1t: "[PLENA] 리치 에센스", t_pm_p1a: "재생 / 브라이트닝", t_pm_p1_k1: "로얄젤리 펩타이드", t_pm_p1_k2: "10-HDA", t_pm_p1_k3: "산자나무 추출물", t_pm_p1_d1: "[PLENA]는 콜라겐 합성을 자극하고 강력한 항산화 작용을 발휘합니다.", t_pm_p1_d2: "순하고 피부 친화적이며 깊은 쿨링감으로 민감한 피부를 진정시킵니다.", t_pm_p1_d3: "칙칙함을 개선하고 안티에이징 효과를 선사합니다.",
+                    t_pm_p2t: "[ROSIDA] 아쿠아 에센스", t_pm_p2a: "화이트닝 / 투명함", t_pm_p2_k1: "트라넥삼산", t_pm_p2_k2: "로얄젤리 미세 펩타이드", t_pm_p2_d1: "[ROSIDA]는 멜라닌 합성을 차단하고 아미노산을 공급하여 수분 밸런스를 맞춥니다.", t_pm_p2_d2: "산뜻하고 빠르게 흡수되며 효율적인 미백 케어를 제공합니다.", t_pm_p2_d3: "잡티를 방어하고 맑고 투명하게 빛나는 피부로 가꾸어 줍니다.",
+                    t_pm_p3t: "[Qi] 슈프림 에센스", t_pm_p3a: "탄력 / 주름개선", t_pm_p3_k1: "인삼 사포닌 CK", t_pm_p3_k2: "Matrixyl 펩타이드", t_pm_p3_d1: "히알루론산 생성을 촉진하고 콜라겐 합성을 강화합니다.", t_pm_p3_d2: "진피층 수분량을 늘려 깊은 윤기와 매끄러운 촉감을 선사합니다.", t_pm_p3_d3: "주름 깊이를 현저히 줄이고 광노화 방지 효과를 제공합니다.",
+                    t_pm_p4t: "[AUREA] 골든 오일", t_pm_p4a: "초고보습 / 재생", t_pm_p4_k1: "고농도 Ω-7", t_pm_p4_k2: "식물성 스테롤", t_pm_p4_k3: "세라마이드", t_pm_p4_d1: "천연 피지막 구조를 깊이 모방하여 수분 손실을 대폭 줄입니다.", t_pm_p4_d2: "건조한 피부에 깊은 지질을 공급하고 투명한 보호막을 형성합니다.", t_pm_p4_d3: "갈라진 피부 결을 복구하고 호박 같은 자연스러운 광채를 부여합니다.",
+                    t_ft1_t: "안내：", t_ft1: "본 제품은 '일반 화장품'입니다. 기술적 설명은 물리적 특성을 설명하기 위함이며 의학적 효능은 없습니다.", t_ft2_t: "데이터 출처：", t_ft2: "분자량 및 추출 데이터는 전문 기관 연구소의 검증 결과에 기반합니다.", t_ft3_t: "경험 차이：", t_ft3: "실제 느낌과 흡수율은 피부 타입과 기후에 따라 다를 수 있습니다.", t_ft_copy: "&copy; EssZenbio"
+                }
+            },
+            'vi': {
+                video: '揉搓_VI.mp4', poster: '蘊.jpg',
+                dict: {
+                    n_rs: "Năng lực R&D", n_tech: "Công nghệ lõi", n_ritual: "Nhũ Hóa", n_prod: "Sản phẩm",
+                    t_nav: "Scientific Innovation", t_h1: "EssZenbio<br><span class='text-emerald-400'>Thực Hành Chuyển Giao R&D</span>", t_hdesc: "Chúng tôi phá vỡ khuôn khổ 'trộn sẵn' truyền thống, mở rộng đổi mới sang chuyển hóa phân tử, bao bì cách ly hoạt chất và phân phối vật lý.",
+                    t_rs_sub: "Research & Development", t_rs_title: "Năng Lực R&D: Hợp Tác Quốc Gia & Đổi Mới", t_rs_1t: "Công Nghệ / Công Thức", t_rs_1d_s: "[TT Đổi mới Công nghiệp Gia Nghĩa, MOEA]", t_rs_1d_e: " tập hợp các đội ngũ R&D hàng đầu để dẫn dắt hợp tác chiến lược.", t_rs_2t: "Kiểm Soát Nghiêm Ngặt", t_rs_2d: "Từ chọn nguyên liệu đến phân tích, thiết lập các tiêu chuẩn khoa học.", t_rs_l1_t: "Độ Tinh Khiết", t_rs_l1: "Sản xuất không ô nhiễm, giữ lại hoạt tính thuần khiết nhất.", t_rs_l2_t: "Công Thức Đổi Mới", t_rs_l2: "Phát triển dựa trên dữ liệu có thể xác minh.", t_rs_l3_t: "Hệ Sinh Thái", t_rs_l3: "Quản lý sức khỏe tự động được hỗ trợ bởi AI.", t_rs_3t: "Nhà Sản Xuất", t_rs_3c: "EssZen Biotechnics, Co., Ltd.", t_rs_3d: "Phát triển các thuật toán AI độc quyền cho da và các chỉ số sinh lý.", t_rs_4t: "Nhà Máy Sản Xuất", t_rs_4t_sub: "Chứng nhận Quốc tế", t_rs_4d: "(Chứng nhận ISO / GMP), nhà máy Nhãn Xanh.",
+                    t_s1t: "Ngưỡng Hấp Thụ", t_s1u: "Dalton (Da)", t_s2t: "Hoạt Tính Chuyển Hóa", t_s2u: "Da (Nhân Sâm)", t_s3t: "Chỉ Số An Toàn", t_s3u: "kD (Giới hạn)", t_s4t: "Thành Phần Cốt Lõi", t_s4u: "Phục Hồi Bảo Vệ",
+                    t_p1s: "Technology Pillar 01", t_p1t: "Chuyển Hóa Phân Tử", t_p1_1t: "Chiết Xuất Nhân Sâm", t_p1_1d: "Khắc phục giới hạn hấp thụ. Thông qua thủy phân enzyme, chuyển hóa saponin đại phân tử thành Compound K (CK) chỉ <strong>622 Da</strong>.", t_p1_1r: "Tỷ Lệ Chuyển Hóa",
+                    t_ev1: "Bằng Chứng: 4 Công Dụng Của CK", t_ev1_1t: "1. Làm Săn Chắc & Chống Nhăn", t_ev1_1d_a: "Kích hoạt nguyên bào sợi ➔ Tăng <strong>Collagen loại I</strong>.", t_ev1_1d_b: "Giảm rõ rệt độ sâu nếp nhăn.", t_ev1_2t: "2. Dưỡng Trắng & Mờ Thâm", t_ev1_2d_a: "Giảm hoạt tính <strong>Tyrosinase</strong> ➔ Ngăn chặn melanin.", t_ev1_2d_b: "Làm mờ vết sạm nám.", t_ev1_3t: "3. Cấp Ẩm Nội Sinh", t_ev1_3d_a: "Kích thích tế bào tăng cường <strong>HAS2</strong>.", t_ev1_3d_b: "Tăng độ ẩm từ bên trong.", t_ev1_4t: "4. Chống Nắng & Chống Oxy Hóa", t_ev1_4d_a: "Trung hòa <strong>Gốc tự do (ROS)</strong> do tia UV gây ra.", t_ev1_n: "Lưu ý: 1.28 mg/g là nồng độ vàng.",
+                    t_p1_2t: "Sữa Ong Chúa Thủy Phân", t_p1_2d: "Protein sữa ong chúa thô lớn và dễ gây dị ứng. Chúng tôi tối ưu hóa cấu trúc bằng thủy phân enzyme ở nhiệt độ thấp.", t_p1_2s1: "Ngưỡng An Toàn", t_p1_2s2: "Micro-peptide",
+                    t_ev2: "Bằng Chứng: Peptide & 10-HDA", t_ev2_1t: "1. Thẩm Thấu Cao", t_ev2_1d_a: "Enzyme cắt đứt gốc đường gây dị ứng.", t_ev2_1d_b: "Tạo ra các peptide <strong>< 3000 Da</strong> dễ xuyên qua màng lipid.", t_ev2_2t: "2. Công Dụng Lõi 10-HDA", t_ev2_2d_sub: "Hấp thụ cực nhanh:", t_ev2_2d_a: "Kích thích tổng hợp Collagen loại I.", t_ev2_2d_b: "Tăng cường khả năng khóa ẩm tự thân.", t_ev2_2d_c: "Kháng khuẩn tự nhiên.", t_ev2_3t: "3. Chuỗi Peptide Ngắn", t_ev2_3d_a: "Trung hòa gốc tự do và đẩy nhanh phục hồi.",
+                    t_p1_3s: "Hắc Mai Biển<br>Chiết Xuất", t_p1_3t: "Kho Báu Vitamin", t_p1_3d: "Chiết xuất chính xác đem lại tinh chất giàu <strong>Vitamin C, Flavonoid và Omega-7</strong>.", t_p1_3_1t: "Omega-7 (Ω-7)", t_p1_3_1d: "Mô phỏng bã nhờn, phục hồi da nứt nẻ.", t_p1_3_2t: "Flavonoid Tự Nhiên (1.3%)", t_p1_3_2d: "Bảo vệ da khỏi căng thẳng môi trường.", t_p1_3_3t: "Vitamin C (176 Da)", t_p1_3_3d: "Thẩm thấu xuất sắc duy trì độ trong trẻo.", t_p1_3_4t: "Màng Đôi Phytosterol", t_p1_3_4d: "Giảm TEWL, khóa chặt độ ẩm và lipid.",
+                    t_sj_eff: "Hiệu quả Công thức", t_sj_e1_t: "Chống oxy hóa mạnh mẽ", t_sj_e1_d: "Flavonoid và Vitamin C trung hòa gốc tự do, cải thiện tình trạng xỉn màu.", t_sj_e2_t: "Phục hồi sâu hàng rào bảo vệ", t_sj_e2_d: "Omega-7 cung cấp lipid thiết yếu để phục hồi hàng rào bị tổn thương.", t_sj_e3_t: "Tăng sinh Collagen chống lão hóa", t_sj_e3_d: "Vitamin C thúc đẩy tạo collagen để phục hồi độ đàn hồi.",
+                    t_p2s: "Technology Pillar 02", t_p2t: "Bao Bì Cách Ly Hoạt Chất", t_p2_1t: "Phá Vỡ 'Cầm Tù Hóa Học'", t_p2_1d: "Sản phẩm truyền thống cần chất nhũ hóa làm pha loãng thành phần.", t_p2_2t: "Tách Rời Cốt Lõi", t_p2_2d: "[AQUA] và [OLEA] được cách ly để đảm bảo năng lượng tươi mới.", t_p2_3t: "Bảo Vệ Vật Lý Tia UV", t_p2_3d: "Ngăn chặn phản ứng quang phân, khóa chặt hiệu năng.", t_p2_ps: "Packaging Science", t_p2_psd: "Duy trì ổn định hoạt chất đến 30 giây trước khi dùng.",
+                    t_p3s: "Technology Pillar 03", t_p3t: "Nhũ Hóa Vật Lý Tức Thì", t_p3_m: "So Sánh Khả Năng Thẩm Thấu", t_p3_1t: "Giới Hạn Truyền Thống", t_p3_1d: "Khó vượt qua hàng rào 500 Da do các cụm micelle lớn.", t_p3_2t: "Bước Nhảy Vật Lý", t_p3_2d: "Sử dụng nhiệt độ lòng bàn tay (34-36°C) để nhũ hóa tức thì.", t_p3_s1: "Truyền Thống", t_p3_s2: "Hạn Chế", t_p3_s3: "Nhũ Hóa Vật Lý", t_p3_s4: "Cực Đại", t_p3_note: "* Phá vỡ rào cản micelle.",
+                    t_vs: "Application Ritual", t_vt: "Nghi Thức Nhũ Hóa Bàn Tay", t_v_m: "Cảm Nhận Sự Chuyển Hóa", t_v_d: "Hướng dẫn dùng hơi ấm và ma sát để nhũ hóa tức thì, mang lại trải nghiệm tối ưu.", t_v_note: "* Nhấp để bật âm thanh",
+                    t_sum_t: "Bước Nhảy Về An Toàn & Hiệu Quả", t_sum_1t: "An Toàn Tuyệt Đối", t_sum_1d: "Giảm thiểu khả năng dị ứng hóa học, bảo vệ hàng rào mong manh.", t_sum_2t: "Hiệu Quả Thực Chất", t_sum_2d: "Giữ lại năng lượng đỉnh cao, tăng tốc độ thẩm thấu sâu.", t_sum_3t: "Khả Năng Thích Ứng", t_sum_3d: "Điều chỉnh tỷ lệ dầu - nước dựa trên thông số môi trường.",
+                    t_pm_s: "Product Matrix", t_pm_t: "Ma Trận Sản Phẩm Động", t_pm_d: "Chăm sóc da là sự '<strong>Pha chế chính xác</strong>' dựa trên môi trường và tình trạng da.",
+                    t_pm_ph1: "Lõi Kép Nền Tảng (Chất dẫn nhũ hóa)", t_pm_b1t: "[AQUA]", t_pm_b1t_s: "Kích Hoạt Sinh Học", t_pm_b1_1t: "Logic Sinh Học:", t_pm_b1_1d: "Mô phỏng NMF, giảm sức căng bảo vệ.", t_pm_b1_2t: "Điều Hòa Thẩm Thấu:", t_pm_b1_2d: "Thúc đẩy tế bào khô chủ động hút nước.", t_pm_b1_3t: "Nhiệm Vụ:", t_pm_b1_3d: "Làm mềm lớp sừng trong 60 giây.",
+                    t_pm_b2t: "[OLEA]", t_pm_b2t_s: "Tái Tạo Sinh Học", t_pm_b2_1t: "Logic Lipid:", t_pm_b2_1d: "Dùng dầu olive nguyên bản tương tự bã nhờn người.", t_pm_b2_2t: "Tường Vật Lý:", t_pm_b2_2d: "Lấp đầy khoảng trống ở lớp sừng bị tổn thương.", t_pm_b2_3t: "Khóa Hàng Rào:", t_pm_b2_3d: "Ngăn chặn thất thoát tinh chất.",
+                    t_pm_ph2: "Bốn Tinh Chất Hoạt Tính (Nhỏ Giọt)", t_lbl_mech: "Cơ Chế", t_lbl_exp: "Trải Nghiệm", t_lbl_res: "Hiệu Quả",
+                    t_pm_p1t: "[PLENA] Tinh Chất Rich", t_pm_p1a: "Phục Hồi / Làm Sáng", t_pm_p1_k1: "Peptide Sữa Ong Chúa", t_pm_p1_k2: "10-HDA", t_pm_p1_k3: "Hắc Mai Biển", t_pm_p1_d1: "[PLENA] kích thích tổng hợp collagen và cung cấp khả năng chống oxy hóa mạnh mẽ.", t_pm_p1_d2: "Nhẹ dịu với da, phục hồi sâu và làm dịu da nhạy cảm.", t_pm_p1_d3: "Cải thiện xỉn màu, nâng tông da và chống lão hóa.",
+                    t_pm_p2t: "[ROSIDA] Tinh Chất Aqua", t_pm_p2a: "Dưỡng Trắng", t_pm_p2_k1: "Tranexamic acid", t_pm_p2_k2: "Micro-peptide Sữa Ong Chúa", t_pm_p2_d1: "Ngăn chặn tổng hợp melanin và cung cấp axit amin cho da.", t_pm_p2_d2: "Tươi mát, hấp thụ nhanh cho hiệu quả làm trắng cao.", t_pm_p2_d3: "Bảo vệ khỏi đốm đen, mang lại vẻ rạng rỡ tinh khiết.",
+                    t_pm_p3t: "[Qi] Tinh Chất Supreme", t_pm_p3a: "Săn Chắc / Chống Nhăn", t_pm_p3_k1: "Nhân Sâm CK", t_pm_p3_k2: "Matrixyl Peptide", t_pm_p3_d1: "Thúc đẩy HA nội sinh và củng cố lớp hạ bì để tăng sinh collagen.", t_pm_p3_d2: "Tăng hàm lượng nước ở hạ bì, mang lại cảm giác căng mọng.", t_pm_p3_d3: "Giảm rõ rệt độ sâu nếp nhăn và săn chắc đường nét khuôn mặt.",
+                    t_pm_p4t: "[AUREA] Dầu Tinh Chất Golden", t_pm_p4a: "Siêu Ẩm / Phục Hồi", t_pm_p4_k1: "Omega-7 Cao", t_pm_p4_k2: "Phytosterol", t_pm_p4_k3: "Ceramide", t_pm_p4_d1: "Mô phỏng sâu cấu trúc bã nhờn tự nhiên để giảm mất nước.", t_pm_p4_d2: "Bổ sung lipid sâu cho da cực khô, tạo màng bảo vệ.", t_pm_p4_d3: "Phục hồi cấu trúc da nứt nẻ, mang lại ánh sáng hổ phách tự nhiên.",
+                    t_ft1_t: "Tuyên Bố:", t_ft1: "Mỹ phẩm thông thường. Mô tả kỹ thuật không có tác dụng y tế.", t_ft2_t: "Dữ Liệu:", t_ft2: "Trọng lượng phân tử và chiết xuất dựa trên kết quả phòng thí nghiệm.", t_ft3_t: "Trải Nghiệm:", t_ft3: "Trải nghiệm thực tế tùy thuộc vào loại da và khí hậu.", t_ft_copy: "&copy; EssZenbio"
+                }
+            }
+        };
+
+        // 初始化與語言選擇邏輯
+        document.addEventListener("DOMContentLoaded", function() {
+            const mainSelector = document.getElementById('main-lang-selector');
+            const video = document.getElementById('ritual-video');
+
+            // 更新畫面內容的函數 (綁定字典檔)
+            function updateContent(lang) {
+                currentLang = lang;
+                const data = mainLangData[lang];
+                if (!data) return;
+
+                // 1. 同步主頁下拉選單
+                if (mainSelector) mainSelector.value = lang;
+
+                // 2. 更新影片與圖片
+                if (video) {
+                    video.src = data.video;
+                    video.poster = data.poster; 
+                    video.load();
+                }
+
+                // 3. 更新迎賓頁文字
+                const welcome = welcomeData[lang];
+                const card = document.getElementById('welcome-card');
+                if (card && welcome) {
+                    document.getElementById('w-title').innerText = welcome.title;
+                    document.getElementById('w-desc').innerText = welcome.desc;
+                    document.getElementById('w-guide').innerText = welcome.guide;
+                    document.getElementById('w-enter').innerText = welcome.enter;
+                }
+
+                // 4. 更新主頁翻譯文字 (利用 data-i18n 標籤對應字典)
+                const i18nElements = document.querySelectorAll('[data-i18n]');
+                i18nElements.forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (data.dict[key]) {
+                        el.innerHTML = data.dict[key];
+                    }
+                });
+            }
+
+            // 綁定主頁選單事件
+            if (mainSelector) {
+                mainSelector.addEventListener('change', (e) => updateContent(e.target.value));
+            }
+
+            // 首次執行預設語言載入
+            updateContent(currentLang);
+
+            // 導覽列滾動效果
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (!nav) return;
+                if (window.scrollY > 20) {
+                    nav.classList.add('shadow-md', 'bg-white/95');
+                    nav.classList.remove('bg-white/90', 'shadow-sm');
+                } else {
+                    nav.classList.add('bg-white/90', 'shadow-sm');
+                    nav.classList.remove('shadow-md', 'bg-white/95');
+                }
+            });
+
+            // 影片自動播放監聽
+            if (video && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            video.play().catch(err => console.log("自動播放被阻擋:", err));
+                        } else {
+                            video.pause();
+                        }
+                    });
+                }, { threshold: 0.3 });
+                observer.observe(video);
+            }
+
+            // 將 updateContent 暴露至全域，供迎賓頁選單呼叫
+            window.updateContent = updateContent;
+        });
+
+        // --- 迎賓頁互動邏輯 ---
+        function selectWelcomeLang(lang, btnElement) {
+            const card = document.getElementById('welcome-card');
+            if (card) card.style.opacity = '0';
+            
+            setTimeout(() => {
+                if (window.updateContent) {
+                    window.updateContent(lang);
+                }
+                if (card) card.style.opacity = '1';
+            }, 300);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+
+        // 進入主系統 (帶有動畫過渡)
+        function enterMainHub() {
+            const welcomeSec = document.getElementById('welcome-section');
+            const mainContent = document.getElementById('main-content');
+            
+            // 確保主頁內容與選取語言同步
+            if (window.updateContent) {
+                window.updateContent(currentLang);
+            }
+
+            if (welcomeSec) welcomeSec.classList.add('fade-out');
+            setTimeout(() => {
+                if (welcomeSec) welcomeSec.classList.add('hidden-section');
+                if (mainContent) {
+                    mainContent.classList.remove('hidden-section');
+                    setTimeout(() => {
+                        mainContent.classList.remove('opacity-0');
+                        mainContent.classList.add('fade-in');
+                        window.scrollTo(0, 0); // 確保回到頂部
+                    }, 50);
+                }
+            }, 600);
+        }
+
+        // 影片聲音控制
+        function toggleMute() {
+            const video = document.getElementById('ritual-video');
+            const icon = document.getElementById('mute-icon');
+            if (video && icon) {
+                if (video.muted) {
+                    video.muted = false;
+                    icon.classList.remove('fa-volume-xmark');
+                    icon.classList.add('fa-volume-high');
+                } else {
+                    video.muted = true;
+                    icon.classList.remove('fa-volume-high');
+                    icon.classList.add('fa-volume-xmark');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
